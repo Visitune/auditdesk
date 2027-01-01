@@ -26,12 +26,23 @@ def _sdt_text(sdt) -> str:
 
 
 def _dropdown_items(sdt) -> list[str]:
+    """Choix d'une liste deroulante du template.
+
+    OOXML reel du F908 : <w:dropDownList><w:listItem w:displayText="..."
+    w:value="..."/></w:dropDownList> (displayText parfois different de
+    value, ex. 'Unannounced - Voluntary' affiche pour la valeur
+    'Unannounced'). On expose le texte affiche, qui est celui ecrit
+    dans le document lorsque l'auditeur selectionne le choix.
+    Les items d'attente ('Please select', 'Choose a module'...) sont retires.
+    """
     items: list[str] = []
-    for ddl in sdt.iter(q("dropDownList")):
-        for item in ddl.findall(q("dropDownItem")):
-            val = item.get(q("val")) or item.get(q("displayText")) or ""
-            if val:
-                items.append(val)
+    pr = sdt.find(q("sdtPr"))
+    if pr is None:
+        return items
+    for item in pr.iter(q("listItem")):
+        val = item.get(q("displayText")) or item.get(q("value")) or ""
+        if val and val not in ("Please select", "Choose a module", "Choose an item"):
+            items.append(val)
     return items
 
 

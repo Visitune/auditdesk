@@ -103,6 +103,12 @@ textarea{min-height:84px;resize:vertical} textarea.tall{min-height:150px}
 #btnExpand{display:none} .workspace.navhide #btnExpand{display:inline-flex}
 .chhead{display:flex;align-items:center;gap:6px;width:100%}
 .tblhead{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);font-weight:700}
+.filltable{width:100%;border-collapse:collapse;margin-top:var(--space-3)}
+.filltable th,.filltable td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.filltable thead th{background:var(--surface-2);font-size:.9rem}
+.filltable tr.selrow td{background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
+.filltable td.lblcell{font-weight:600;width:38%}
+.filltable input,.filltable select,.filltable textarea{min-height:38px}
 .chhead .tgl{font-size:.8rem;color:var(--ink-2);min-width:16px}
 .chrows{margin:2px 0 8px 10px}
 .rowbtn.prio1{border-left:6px solid var(--err)} .rowbtn.prio2{border-left:6px solid var(--warn)}
@@ -757,6 +763,9 @@ function renderBRC(){
   treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Tableaux du rapport</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
   if(rOpen){
     treeHtml+='<div class="chrows">'+brcRow("rapport","","À compléter en priorité","done",S.brcSelType==="rapport")+"</div>";
+    const drops=d.sdt.filter(f=>f.items&&f.items.length&&matchTxt(f.alias));
+    treeHtml+='<div class="chrows"><button type="button" class="chhead" data-btoggle="drops"><span class="tgl">'+(S.openDrops?"▾":"▸")+'</span><span style="flex:1;font-size:.92rem">Listes déroulantes prévues au modèle</span><span class="badge">'+drops.length+'</span></button>'
+      +(S.openDrops?'<div class="chrows">'+drops.map(f=>brcRow("field",f.index,f.alias+" ("+f.items.length+" choix)",brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join("")+"</div>":"")+"</div>";
     const fl=d.sdt.filter(f=>(!onlyTodo||brcIsEmpty(f.value))&&matchTxt(f.alias+" "+(f.value||"")));
     const groups={}; const gorder=[];
     fl.forEach(f=>{ const g=f.tableau||"Autres tableaux"; if(!groups[g]){ groups[g]=[]; gorder.push(g); } groups[g].push(f); });
@@ -783,11 +792,13 @@ function renderBRC(){
   $("#tree").innerHTML=treeHtml;
   document.querySelectorAll("[data-btoggle]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.btoggle;
-    if(k==="rapport") S.openBr=!(S.openBr!==false); else S.openCh[k]=!S.openCh[k];
+    if(k==="rapport") S.openBr=!(S.openBr!==false); else if(k==="drops") S.openDrops=!S.openDrops; else S.openCh[k]=!S.openCh[k];
     renderBRC();
   });
   document.querySelectorAll("[data-bgroup]").forEach(b=>b.onclick=()=>{
-    S.openBrGroups=S.openBrGroups||{}; const g=b.dataset.bgroup; S.openBrGroups[g]=!S.openBrGroups[g]; renderBRC();
+    S.openBrGroups=S.openBrGroups||{}; const g=b.dataset.bgroup; S.openBrGroups[g]=!S.openBrGroups[g];
+    S.brcSelType="tableau"; S.brcSelId=g;
+    renderBRC();
   });
   document.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{
     const parts=b.dataset.bsel.split(":"); S.brcSelType=parts[0]; S.brcSelId=parts[1]===""?"":(parts[0]==="field"?+parts[1]:parts[1]);
@@ -811,12 +822,35 @@ function renderCenterBRC(d){
     host.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bsel.split(":"); S.brcSelType=p[0]; S.brcSelId=+p[1]; renderBRC(); });
     return;
   }
-  if(S.brcSelType==="field"){
-    const f=d.sdt.find(x=>x.index===S.brcSelId);
-    if(!f){ host.innerHTML='<p class="muted">Champ introuvable.</p>'; return; }
-    host.innerHTML='<p class="small muted" style="margin-top:0">Rubrique du rapport</p><h2 style="margin-top:0">'+esc(f.alias)+'</h2>'
-      +'<p class="small">Valeur actuelle du rapport :</p><div class="ongletxt">'+(f.value?esc(f.value):'<span class="muted">(vide)</span>')+'</div>'
-      +'<p class="muted small">Édite la valeur dans le panneau de droite. Les listes déroulantes sont limitées aux valeurs autorisées par le modèle.</p>';
+  if(S.brcSelType==="tableau"||S.brcSelType==="field"){
+    let gname=S.brcSelId, focusId=null;
+    if(S.brcSelType==="field"){
+      const ff=d.sdt.find(x=>x.index===S.brcSelId);
+      if(!ff){ host.innerHTML='<p class="muted">Rubrique introuvable.</p>'; return; }
+      gname=ff.tableau||"Autres tableaux"; focusId=ff.index;
+    }
+    const rows=d.sdt.filter(f=>(f.tableau||"Autres tableaux")===gname);
+    const todo=rows.filter(f=>brcIsEmpty(f.value)).length;
+    const ctl=f=>{
+      if(f.items&&f.items.length) return '<select data-tfield="'+f.index+'"><option value="">— choisir —</option>'+f.items.map(o=>'<option '+(o===f.value?"selected":"")+'>'+esc(o)+'</option>').join("")+'</select>';
+      if((/date/i.test(f.alias)||/^\d{4}-\d{2}-\d{2}/.test(f.value||""))&&(!f.value||/^\d{4}-\d{2}-\d{2}/.test(f.value))) return '<input type="date" data-tfield="'+f.index+'" value="'+esc((f.value||"").slice(0,10))+'">';
+      if((f.value||"").length>80) return '<textarea data-tfield="'+f.index+'" rows="3">'+esc(f.value)+'</textarea>';
+      return '<input type="text" data-tfield="'+f.index+'" value="'+esc(f.value)+'">';
+    };
+    host.innerHTML='<h2 style="margin-top:0">Tableau : '+esc(gname)+'</h2>'
+      +'<p class="muted small">'+rows.length+' rubriques · '+todo+' à compléter. Remplis directement dans le tableau ; les listes déroulantes sont celles prévues par le modèle F908.</p>'
+      +'<table class="filltable"><thead><tr><th style="width:38%">Rubrique</th><th>Valeur</th></tr></thead><tbody>'
+      +rows.map(f=>'<tr'+(focusId===f.index?' class="selrow" id="trow-'+f.index+'"':"")+'><td class="lblcell"><span class="dot '+(brcIsEmpty(f.value)?"warning":"ok")+'" style="display:inline-block;margin-right:6px"></span>'+esc(f.alias)+(f.items&&f.items.length?' <span class="badge">liste · '+f.items.length+' choix</span>':"")+'</td><td>'+ctl(f)+'</td></tr>').join("")
+      +'</tbody></table>';
+    host.querySelectorAll("[data-tfield]").forEach(el=>el.addEventListener("change",async()=>{
+      const st=host.scrollTop;
+      await api("/api/brc/"+S.brc+"/field",{index:+el.dataset.tfield,value:el.value});
+      S.brcData=await api("/api/brc/"+S.brc);
+      renderBRC();
+      const c2=$("#center"); if(c2) c2.scrollTop=st;
+      toast("Rubrique enregistrée.");
+    }));
+    if(focusId!==null){ const r=document.getElementById("trow-"+focusId); if(r) setTimeout(()=>r.scrollIntoView({block:"center"}),60); }
     return;
   }
   const b=d.narratives.find(x=>x.id===S.brcSelId);
@@ -864,7 +898,9 @@ function renderEditorBRC(d){
     else if((f.value||"").length>80) ctl='<textarea id="ed-fval" class="tall">'+esc(f.value)+'</textarea>';
     else ctl='<input type="text" id="ed-fval" value="'+esc(f.value)+'">';
     host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">'+esc(f.alias)+'</h3>'
-      +'<p class="muted small">Enregistré automatiquement à la sortie du champ.</p><label>Valeur'+ctl+'</label>';
+      +'<p class="muted small">Rubrique du tableau « '+esc(f.tableau||"—")+' » — remplissable aussi directement dans le tableau au centre. Enregistrée à la sortie du champ.</p>'
+      +(f.items&&f.items.length?'<p class="small"><strong>Valeurs prévues par le modèle :</strong></p><div class="chips">'+f.items.map(o=>'<span class="badge">'+esc(o)+'</span>').join("")+'</div>':"")
+      +'<label>Valeur'+ctl+'</label>';
     $("#ed-fval").addEventListener("change",async()=>{
       await api("/api/brc/"+S.brc+"/field",{index:f.index,value:$("#ed-fval").value});
       S.brcData=await api("/api/brc/"+S.brc); toast("Champ enregistré."); renderBRC();
