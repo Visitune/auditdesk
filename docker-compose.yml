@@ -1,0 +1,10 @@
+services:
+  auditdesk:
+    build: .
+    # Lie uniquement a localhost : expose via un reverse proxy/VPN si besoin.
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./sessions:/app/sessions
+      - ./exports:/app/exports
+    restart: unless-stopped

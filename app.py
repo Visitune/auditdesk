@@ -761,7 +761,8 @@ def main():
     if _n:
         print(f"{_n} session(s) restauree(s) depuis le disque.")
     port = int(os.environ.get("PORT", "8765"))
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    host = os.environ.get("HOST", "127.0.0.1")  # 0.0.0.0 seulement derriere un conteneur/un proxy
+    srv = ThreadingHTTPServer((host, port), Handler)
     print(f"AuditDesk prototype -> http://127.0.0.1:{port}  (Ctrl+C pour arreter)")
     srv.serve_forever()
 

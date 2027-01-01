@@ -16,6 +16,59 @@ python3 app.py        # http://127.0.0.1:8765
 Aucune dépendance pip : bibliothèque standard Python + `lxml`.
 `PORT` permet de changer le port. Tout est local : aucun envoi réseau.
 
+
+## Déploiement à partir du repo
+
+### 1. Sur ta machine Linux (usage local, le plus simple)
+
+```bash
+git clone https://github.com/Visitune/auditdesk.git
+cd auditdesk
+python3 -m pip install lxml   # seule dépendance (souvent déjà installé)
+python3 app.py                # http://127.0.0.1:8765
+```
+
+### 2. Docker (serveur, VPS, autre machine)
+
+```bash
+git clone https://github.com/Visitune/auditdesk.git
+cd auditdesk
+docker compose up -d --build
+# http://127.0.0.1:8765
+```
+
+Les brouillons (`sessions/`) et exports (`exports/`) sont montés en volumes :
+ils survivent aux rebuilds. Mettre à jour : `git pull && docker compose up -d --build`.
+
+### 3. Service systemd (alternative sans Docker)
+
+```bash
+sudo useradd --system auditdesk 2>/dev/null || true
+sudo cp -r auditdesk /opt/auditdesk && sudo chown -R auditdesk /opt/auditdesk
+sudo tee /etc/systemd/system/auditdesk.service > /dev/null << 'UNIT'
+[Unit]
+Description=AuditDesk
+After=network.target
+[Service]
+User=auditdesk
+WorkingDirectory=/opt/auditdesk
+Environment=HOST=127.0.0.1 PORT=8765
+ExecStart=/usr/bin/python3 app.py
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo systemctl daemon-reload && sudo systemctl enable --now auditdesk
+```
+
+### Sécurité — important
+
+L'application n'a **aucune authentification** (conçue mono-utilisateur local).
+Ne l'expose jamais directement sur Internet. Par défaut elle n'écoute que
+`127.0.0.1` (et le compose Docker publie le port sur localhost uniquement).
+Pour un accès distant : VPN (ex. Tailscale/WireGuard) ou reverse proxy avec
+mot de passe (nginx `auth_basic`, Authelia…) devant le service.
+
 ## Fonctionnalités
 
 ### IFS Food v8

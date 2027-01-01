@@ -1,0 +1,8 @@
+.git
+__pycache__
+sessions
+exports/*
+!exports/.gitkeep
+*.ifs
+*.docx
+!assets/F908_template_vierge.docx
