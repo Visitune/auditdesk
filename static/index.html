@@ -666,7 +666,7 @@ function renderBRC(){
   const pct=d.narratives.length?Math.round(100*narrDone/d.narratives.length):0;
   $("#work-prog").style.width=pct+"%";
   $("#work-proglabel").textContent="Blocs narratifs rédigés : "+narrDone+"/"+d.narratives.length+" ("+pct+" %)";
-  $("#work-badges").innerHTML='<span class="badge">Champs du modèle : '+sdtDone+"/"+d.sdt.length+'</span><span class="badge '+(d.narratives.length-narrDone?"badge--warn":"badge--ok")+'">Reste à rédiger : '+(d.narratives.length-narrDone)+'</span>';
+  $("#work-badges").innerHTML='<span class="badge">Informations générales : '+sdtDone+"/"+d.sdt.length+'</span><span class="badge '+(d.narratives.length-narrDone?"badge--warn":"badge--ok")+'">Reste à rédiger : '+(d.narratives.length-narrDone)+'</span>';
   $("#work-actions").innerHTML='<button class="btn" type="button" id="btnFS">Plein écran</button> <button class="btn btn--primary" type="button" id="expBrc">Exporter le .docx</button>';
   $("#btnFS").onclick=toggleFS;
   $("#expBrc").onclick=()=>doExport("brc");
@@ -677,11 +677,13 @@ function renderBRC(){
   const onlyTodo=(S.filter==="todo"||S.filter==="dev");
   let treeHtml="";
   const rOpen=S.openBr!==false;
-  treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Rapport — champs du modèle</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
+  treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Rapport — informations générales</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
   if(rOpen){
-    treeHtml+='<div class="chrows">'+brcRow("rapport","","Informations du modèle","done",S.brcSelType==="rapport")+"</div>";
+    treeHtml+='<div class="chrows">'+brcRow("rapport","","À compléter en priorité","done",S.brcSelType==="rapport")+"</div>";
     const fl=d.sdt.filter(f=>(!onlyTodo||brcIsEmpty(f.value))&&matchTxt(f.alias+" "+(f.value||"")));
-    treeHtml+='<div class="chrows">'+(fl.length?fl.map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):'<p class="muted small" style="margin:4px 0">Aucun champ dans ce filtre.</p>')+"</div>";
+    const groups={}; const gorder=[];
+    fl.forEach(f=>{ const g=f.tableau||"Autres tableaux"; if(!groups[g]){ groups[g]=[]; gorder.push(g); } groups[g].push(f); });
+    treeHtml+='<div class="chrows">'+(fl.length?gorder.map(g=>'<p class="small muted" style="margin:8px 0 2px;font-weight:700">'+esc(g)+' <span class="badge">'+groups[g].length+'</span></p>'+groups[g].map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join("")).join(""):'<p class="muted small" style="margin:4px 0">Aucun champ dans ce filtre.</p>')+"</div>";
   }
   const secTitles={1:"Senior management commitment",2:"The food safety plan – HACCP",3:"Food safety and quality management system",4:"Site standards",5:"Product control",6:"Process control",7:"Personnel",8:"Production risk zones",9:"Requirements for traded products"};
   for(let ch=1;ch<=9;ch++){
@@ -717,16 +719,16 @@ function renderCenterBRC(d){
   const host=$("#center");
   if(S.brcSelType==="rapport"){
     const todo=d.sdt.filter(f=>brcIsEmpty(f.value));
-    host.innerHTML='<h2 style="margin-top:0">Champs du modèle — à compléter en priorité</h2>'
+    host.innerHTML='<h2 style="margin-top:0">Informations générales — à compléter en priorité</h2>'
       +'<p class="muted small">Ces champs (Section 1, non-conformités, tableaux administratifs) sont encore vides ou portent un placeholder. Clique sur un champ pour l\u2019éditer à droite.</p>'
-      +(todo.length?todo.slice(0,40).map(f=>brcRow("field",f.index,f.alias,"todo",false)).join(""):'<p class="small">Tous les champs du modèle sont remplis.</p>');
+      +(todo.length?todo.slice(0,40).map(f=>brcRow("field",f.index,f.alias,"todo",false)).join(""):'<p class="small">Toutes les informations générales sont remplies.</p>');
     host.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bsel.split(":"); S.brcSelType=p[0]; S.brcSelId=+p[1]; renderBRC(); });
     return;
   }
   if(S.brcSelType==="field"){
     const f=d.sdt.find(x=>x.index===S.brcSelId);
     if(!f){ host.innerHTML='<p class="muted">Champ introuvable.</p>'; return; }
-    host.innerHTML='<p class="small muted" style="margin-top:0">Champ du modèle F908</p><h2 style="margin-top:0">'+esc(f.alias)+'</h2>'
+    host.innerHTML='<p class="small muted" style="margin-top:0">Rubrique du rapport</p><h2 style="margin-top:0">'+esc(f.alias)+'</h2>'
       +'<p class="small">Valeur actuelle du rapport :</p><div class="ongletxt">'+(f.value?esc(f.value):'<span class="muted">(vide)</span>')+'</div>'
       +'<p class="muted small">Édite la valeur dans le panneau de droite. Les listes déroulantes sont limitées aux valeurs autorisées par le modèle.</p>';
     return;
@@ -762,7 +764,7 @@ function renderEditorBRC(d){
     const narrDone=d.narratives.filter(b=>b.status==="done").length;
     const sdtDone=d.sdt.filter(f=>!brcIsEmpty(f.value)).length;
     host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">Vue d\u2019ensemble BRCGS</h3>'
-      +'<p class="small">Blocs narratifs (Section 3) : <strong>'+narrDone+"/"+d.narratives.length+'</strong><br>Champs du modèle : <strong>'+sdtDone+"/"+d.sdt.length+'</strong></p>'
+      +'<p class="small">Blocs narratifs (Section 3) : <strong>'+narrDone+"/"+d.narratives.length+'</strong><br>Informations générales : <strong>'+sdtDone+"/"+d.sdt.length+'</strong></p>'
       +'<p class="muted small">Choisis un bloc dans un chapitre à gauche pour rédiger son paragraphe ici. Les éléments à compléter sont surlignés en jaune dans l\u2019aperçu.</p>';
     return;
   }
@@ -776,7 +778,7 @@ function renderEditorBRC(d){
     else if((f.value||"").length>80) ctl='<textarea id="ed-fval" class="tall">'+esc(f.value)+'</textarea>';
     else ctl='<input type="text" id="ed-fval" value="'+esc(f.value)+'">';
     host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">'+esc(f.alias)+'</h3>'
-      +'<p class="muted small">Champ du modèle F908 — enregistré à la sortie du champ.</p><label>Valeur'+ctl+'</label>';
+      +'<p class="muted small">Enregistré automatiquement à la sortie du champ.</p><label>Valeur'+ctl+'</label>';
     $("#ed-fval").addEventListener("change",async()=>{
       await api("/api/brc/"+S.brc+"/field",{index:f.index,value:$("#ed-fval").value});
       S.brcData=await api("/api/brc/"+S.brc); toast("Champ enregistré."); renderBRC();

@@ -40,6 +40,21 @@ def inventory(docx_bytes: bytes) -> list[dict]:
     with zipfile.ZipFile(io.BytesIO(docx_bytes)) as z:
         root = etree.fromstring(z.read("word/document.xml"))
     out: list[dict] = []
+    parents = {c: par for par in root.iter() for c in par}
+
+    def _ancestor_table_title(el) -> str:
+        cur = el
+        while cur in parents:
+            cur = parents[cur]
+            if cur.tag == q("tbl"):
+                rows = cur.findall(q("tr"))
+                if rows:
+                    tcs = rows[0].findall(q("tc"))
+                    if tcs:
+                        return "".join(t.text or "" for t in tcs[0].iter(q("t"))).strip()[:70]
+                return ""
+        return ""
+
     for idx, sdt in enumerate(root.iter(q("sdt"))):
         pr = sdt.find(q("sdtPr"))
         tag = alias = ""
@@ -57,6 +72,7 @@ def inventory(docx_bytes: bytes) -> list[dict]:
                 "alias": alias or tag,
                 "value": _sdt_text(sdt),
                 "items": _dropdown_items(sdt),
+                "tableau": _ancestor_table_title(sdt),
             }
         )
     return out
