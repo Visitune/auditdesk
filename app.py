@@ -372,7 +372,12 @@ def _brc_status(text: str) -> str:
 
 
 def brc_overview(sess: dict) -> dict:
-    fields = sess["fields"]
+    # Les champs F<chapitre>... du modele SONT les paragraphes narratifs de
+    # la Section 3 (memes textes que les blocs des chapitres) : on ne les
+    # expose pas dans "Tableaux du rapport" pour eviter le doublon.
+    # Ils restent editables via les blocs narratifs des chapitres.
+    fields = [f for f in sess["fields"]
+              if not (len(f.get("tag") or "") >= 2 and f["tag"][0] == "F" and f["tag"][1].isdigit())]
     issues = []
     for f in fields:
         v = (f["value"] or "").strip()

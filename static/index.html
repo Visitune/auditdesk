@@ -102,6 +102,7 @@ textarea{min-height:84px;resize:vertical} textarea.tall{min-height:150px}
 .workspace.navhide .navbody{display:none}
 #btnExpand{display:none} .workspace.navhide #btnExpand{display:inline-flex}
 .chhead{display:flex;align-items:center;gap:6px;width:100%}
+.tblhead{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-s);font-weight:700}
 .chhead .tgl{font-size:.8rem;color:var(--ink-2);min-width:16px}
 .chrows{margin:2px 0 8px 10px}
 .rowbtn.prio1{border-left:6px solid var(--err)} .rowbtn.prio2{border-left:6px solid var(--warn)}
@@ -753,7 +754,7 @@ function renderBRC(){
   const onlyTodo=(S.filter==="todo"||S.filter==="dev");
   let treeHtml="";
   const rOpen=S.openBr!==false;
-  treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Rapport — informations générales</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
+  treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Tableaux du rapport</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
   if(rOpen){
     treeHtml+='<div class="chrows">'+brcRow("rapport","","À compléter en priorité","done",S.brcSelType==="rapport")+"</div>";
     const fl=d.sdt.filter(f=>(!onlyTodo||brcIsEmpty(f.value))&&matchTxt(f.alias+" "+(f.value||"")));
@@ -762,10 +763,11 @@ function renderBRC(){
     treeHtml+='<div class="chrows">'+(fl.length?gorder.map(g=>{
       const gopen=!!(S.openBrGroups&&S.openBrGroups[g]);
       const gtodo=groups[g].filter(f=>brcIsEmpty(f.value)).length;
-      return '<button type="button" class="chhead" data-bgroup="'+esc(g)+'"><span class="tgl">'+(gopen?"▾":"▸")+'</span><span style="flex:1;font-size:.92rem">'+esc(g)+'</span><span class="badge '+(gtodo?"badge--warn":"badge--ok")+'">'+groups[g].length+(gtodo?" · "+gtodo+" vide(s)":"")+'</span></button>'
+      return '<button type="button" class="chhead tblhead" data-bgroup="'+esc(g)+'"><span class="tgl">'+(gopen?"▾":"▸")+'</span><span style="flex:1;font-size:.92rem">'+esc(g)+'</span><span class="badge '+(gtodo?"badge--warn":"badge--ok")+'">'+groups[g].length+(gtodo?" · "+gtodo+" vide(s)":"")+'</span></button>'
         +(gopen?groups[g].map(f=>brcRow("field",f.index,f.alias.length>30?f.alias.slice(0,29)+"…":f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):"");
     }).join(""):'<p class="muted small" style="margin:4px 0">Aucune rubrique dans ce filtre.</p>')+"</div>";
   }
+  treeHtml+='<p class="small muted" style="margin:14px 0 2px;font-weight:700">Exigences — Section 3 (paragraphe par sous-section)</p>';
   const secTitles={1:"Engagement direction",2:"Plan HACCP",3:"Système de management",4:"Standards du site",5:"Maîtrise produit",6:"Maîtrise procédé",7:"Personnel",8:"Zones à risque",9:"Produits négociés"};
   for(let ch=1;ch<=9;ch++){
     const blks=d.narratives.filter(b=>b.chapter===ch);
