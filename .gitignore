@@ -1,0 +1,12 @@
+# Rapports d'audit reels : jamais dans le code ni sous git
+*.ifs
+*.docx
+!exports/.gitkeep
+exports/*
+!exports/.gitkeep
+.env
+*.local.json
+__pycache__/
+sessions/
+# Template BRCGS vierge officiel : versionne (aucune donnee client)
+!assets/F908_template_vierge.docx

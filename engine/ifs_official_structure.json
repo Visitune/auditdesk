@@ -1,0 +1,3000 @@
+{
+ "_meta": {
+  "duplicate_requirement_numbers": [],
+  "note": "two=EN separe si per_score_english_optional[scoreId] est True OU template_english_optional est True (logique exacte du getter isEnglishExplanationOptional de l'app reelle). Voir SKILL.md regle 1 pour l'usage.",
+  "requirements_found": 232,
+  "source": "%USERPROFILE%\\AppData\\Local\\Programs\\auditXpress\\resources\\assets\\build\\modules\\food_8\\v2\\checklists\\checklistFood8\\index.json",
+  "source_kind": "official_app_bundled_module_definition",
+  "unique_requirement_numbers": 232
+ },
+ "requirements": {
+  "1.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "b0befafb-d6f3-4eaa-abc3-818e804b72ca"
+  },
+  "1.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "af21e652-745c-4ef7-ace8-fec6e2e0d183"
+  },
+  "1.2.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "6db028c0-a208-41ee-9240-83fd88bf8f8c"
+  },
+  "1.2.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d417c0e5-2881-450e-ae30-888fc19b2fa6"
+  },
+  "1.2.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "0ce2bd38-1b0a-4ac5-9ca6-4eedd9425c8b"
+  },
+  "1.2.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "25b4482f-41e9-4130-867d-bfb642fe2855"
+  },
+  "1.2.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "08a1c7e6-9397-4a53-bea4-7f7f58581859"
+  },
+  "1.2.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "2b9073fe-b3ff-4881-bfa5-c37e81afc4df"
+  },
+  "1.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "cd18101a-f1c6-496b-aac7-7be3f1a0fb2e"
+  },
+  "1.3.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "bc605939-9b6a-4bdc-8093-0a0437450e3f"
+  },
+  "1.3.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "78e80a4a-83e9-4151-b9b6-5d7461e5622c"
+  },
+  "2.1.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a1f4cd4a-459c-4fcf-863a-e8c69c3d2151"
+  },
+  "2.1.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "56840ddd-eae6-4572-969b-b86f4fd9f92d"
+  },
+  "2.1.1.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "7264be8c-9453-44f3-ab6a-319360ee9b10"
+  },
+  "2.1.2.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "7084dd9a-ed3a-479e-8ccb-1881d62698d6"
+  },
+  "2.1.2.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "6544579d-da50-4599-96b8-8326a2f3204f"
+  },
+  "2.1.2.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "95653f64-cda9-4ee4-b6e6-a07f0242ec6b"
+  },
+  "2.2.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "5e687929-a0e3-45f6-a6a9-90e9b9d047e5"
+  },
+  "2.2.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "5e83c2d7-bf01-48bb-aaa5-02caacbbaf75"
+  },
+  "2.2.1.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b86ed641-0dd6-488d-a156-7844122927aa"
+  },
+  "2.2.1.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1b17df5e-acb4-4294-895e-8bce29d5d559"
+  },
+  "2.3.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "428d6954-18d8-4116-a32d-b98fada29e87"
+  },
+  "2.3.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "63229f76-283d-4f27-b1de-46cb29f96c48"
+  },
+  "2.3.10.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1741ef36-46fc-46a7-9de9-0304b0b7eaeb"
+  },
+  "2.3.11.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "da7bdeb1-e127-40d1-bd53-f7c03e94dec2"
+  },
+  "2.3.11.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "783d1970-08a9-4936-9a06-44a28f401fbf"
+  },
+  "2.3.12.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9fe76064-8cd4-4c93-99a0-50b6265a181e"
+  },
+  "2.3.2.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "04477440-9c07-4399-876e-58b99f96af6b"
+  },
+  "2.3.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b2b6fd37-1554-4bbb-adad-e43a1f2b8135"
+  },
+  "2.3.4.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "bddae36f-6b48-428c-98c9-09122dd18838"
+  },
+  "2.3.5.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "e2ef4917-9ec6-4be2-a7d2-eefd3ee73d3f"
+  },
+  "2.3.6.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1a28da66-51af-4ff5-9856-1333a6a03a0a"
+  },
+  "2.3.7.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f66e568b-fe0a-45f4-94b3-170e1967850b"
+  },
+  "2.3.8.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "17c78125-2e50-4aa0-b99e-ed1ad5451641"
+  },
+  "2.3.9.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "4b1e1c3d-8221-46cd-ad48-e99ed848093c"
+  },
+  "2.3.9.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f415099d-af69-4d2e-8b38-4b8c62af63c7"
+  },
+  "2.3.9.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "304775f7-ce6a-4e03-9be4-7d5127b63d07"
+  },
+  "2.3.9.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5dcb980a-d5d8-4a96-a4f8-ac56aeec7d84"
+  },
+  "3.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "3a2dccf1-c5bf-46d7-8c71-420a253e02c5"
+  },
+  "3.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9e1dad93-3d1b-4d6a-8cd5-7845a5b77414"
+  },
+  "3.2.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "06e799e4-e60c-442d-97dd-c8b4060c036a"
+  },
+  "3.2.10": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "eb1c9258-ad04-4cc5-9694-2c0bb65d0d66"
+  },
+  "3.2.11": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "c7c9edf9-a840-4da9-8c7d-87aa6d14cc43"
+  },
+  "3.2.2": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "de005a46-5c55-416f-b95a-26dafaf3084b"
+  },
+  "3.2.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1e60c675-864e-41e6-91c2-c33e74da5894"
+  },
+  "3.2.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "4275ccf1-6196-4fac-bcea-353705223412"
+  },
+  "3.2.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d2b682eb-97da-4b32-8e64-c0cf0e5fb3a0"
+  },
+  "3.2.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "713d1921-63a1-4b0d-899a-fcb0b9ec6cfc"
+  },
+  "3.2.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9a3b80a6-3471-47e0-8227-ff9abd89693c"
+  },
+  "3.2.8": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "1f885696-a52a-47d8-b119-75e7f8c32b6c"
+  },
+  "3.2.9": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f37ee58d-671f-442f-88a2-4d09cd60be9c"
+  },
+  "3.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "44fc33d3-44b2-43a2-842e-771b1546bb37"
+  },
+  "3.3.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "d834fd2d-708e-4398-ba22-34ee0cae4326"
+  },
+  "3.3.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d740a6e8-7926-4b9e-a799-d784e48995bb"
+  },
+  "3.3.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "65333ae6-6858-437d-8501-e35b7d1afad5"
+  },
+  "3.4.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "32472b90-efcb-4e1f-ac3f-505b8bb5ac12"
+  },
+  "3.4.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "abc47cbb-9847-4297-be3e-f4e1461305e6"
+  },
+  "3.4.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "0f4ad416-e295-4d34-8cb0-67adf94d78c0"
+  },
+  "3.4.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5964bc6e-e2d5-47fb-bb60-b690671ce840"
+  },
+  "3.4.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "171e9f65-7029-41e8-a16f-3f5e22c08bc6"
+  },
+  "3.4.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "28ad004d-7fea-4b97-84a2-d0050e4901a7"
+  },
+  "3.4.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "3d1dbd02-64d7-4bc8-b9fb-d1ede60db59e"
+  },
+  "3.4.8": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "17f35b6c-3d19-44ac-88d4-4eb616173935"
+  },
+  "4.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "600826fb-66aa-4093-b7a3-01d178efb062"
+  },
+  "4.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "274a4938-d4c2-466b-a269-18e4ce8be725"
+  },
+  "4.1.3": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "fa12c451-5683-4def-b29d-c9cd302249ea"
+  },
+  "4.1.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "ed3ee1c8-3721-4eba-9725-4d7c6f5d2b2f"
+  },
+  "4.10.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "d3d45842-bf99-415f-84b9-e3e3ddaed99d"
+  },
+  "4.10.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "7ec916f6-88a4-49c8-9137-1827bc41790f"
+  },
+  "4.10.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "93732fa3-3d22-4efd-abcc-c695bf24fba0"
+  },
+  "4.10.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "6e9890f9-5cec-4e44-80e5-efecc1588360"
+  },
+  "4.10.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "07431efc-dfa6-4992-8574-67ca9c89b794"
+  },
+  "4.10.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d5a4c912-1488-465a-9104-0a6324a1e9e6"
+  },
+  "4.10.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "82e72237-77b4-444b-9ffe-066b927a4131"
+  },
+  "4.10.8": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b463e2c2-c3cd-4a67-8087-5886fc31c93a"
+  },
+  "4.10.9": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9691bd23-3d5d-4a8f-85dc-9421868f2ff8"
+  },
+  "4.11.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "afd6ed70-085f-4354-9d4c-aadaad8e817a"
+  },
+  "4.11.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f16a515e-8ccb-4edf-a94e-e866c89e50e7"
+  },
+  "4.11.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "6da39551-ac6c-4473-a4e0-032dc2cf5791"
+  },
+  "4.11.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "011c351c-448a-49db-a58b-9bc7b302b4b6"
+  },
+  "4.11.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b55941a5-f75d-402b-858a-d6ef7a3edcde"
+  },
+  "4.11.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b942da2e-1e92-4ecd-9459-622f719e40d3"
+  },
+  "4.12.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "b8709602-fa76-49be-a71a-82db9e3abd69"
+  },
+  "4.12.10": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "2a1f1627-8484-4f47-8f0a-766a78357ed9"
+  },
+  "4.12.11": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "7759c167-ea70-4962-bbf0-4ca78a4dbeae"
+  },
+  "4.12.12": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a4df4d11-9964-476a-b9c2-96bfe0764be2"
+  },
+  "4.12.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "279bf7be-6c70-4c78-9913-f5d9f63811b3"
+  },
+  "4.12.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "fe51d438-7311-4c9f-be98-0b1879884cc3"
+  },
+  "4.12.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "646122c2-65d6-49f5-a590-01f7314f4f79"
+  },
+  "4.12.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b102fbad-62ab-4eb3-95a4-ad8a3cef9a9c"
+  },
+  "4.12.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d382da20-f028-4582-9310-e8ff93749a93"
+  },
+  "4.12.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9ccd909b-ab74-4a6f-a50d-5f75fc3f72f9"
+  },
+  "4.12.8": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "af7b1c8f-080c-4b5f-9000-8de301ac4858"
+  },
+  "4.12.9": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "0a02f15b-df73-47c7-b585-49040e6682ca"
+  },
+  "4.13.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1d6cb70e-84ce-4674-b09c-1b9e25151059"
+  },
+  "4.13.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "0ec187fc-6619-4721-9700-84c79473623e"
+  },
+  "4.13.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "daeb9de8-4cbf-4481-9552-dc9f425c593d"
+  },
+  "4.13.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "ee1bb979-dc7c-426f-bdfb-5625b8b48efb"
+  },
+  "4.13.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9f8f53f3-4bb0-4c2f-99d6-eff149442c84"
+  },
+  "4.13.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "4def86f0-19b2-4655-a152-e931a5d6380b"
+  },
+  "4.13.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "3127cb67-9732-411c-97e0-e5369b2a6c2a"
+  },
+  "4.14.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "e54b31b4-d052-4ff4-8f4b-7848681feea7"
+  },
+  "4.14.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "91d86a00-e0e7-4703-87bd-0dc8b3c5d115"
+  },
+  "4.14.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f2c9990c-0362-4133-b057-5217c9801808"
+  },
+  "4.14.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "bd3f28b2-1077-4d7c-8906-6deb681c0f13"
+  },
+  "4.14.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "c523b7de-aa33-4506-9a50-dd40cc01e871"
+  },
+  "4.14.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5ea530d8-d558-43fc-95e2-bbfefe9f2ce3"
+  },
+  "4.15.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "81ba7de4-764a-4137-8f11-a025ca58eae9"
+  },
+  "4.15.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "0d3e1cfe-ccfe-4424-b469-e7fee21abfb9"
+  },
+  "4.15.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5bc8e156-cef7-4ea3-9159-5795c5f21673"
+  },
+  "4.15.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "6012b1f7-fab0-4a1f-815d-5c7399cbf19e"
+  },
+  "4.15.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "8aa62cad-f721-44cd-8772-2c9d4115b514"
+  },
+  "4.15.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "712177d3-f5df-4576-9276-00aa42c8e933"
+  },
+  "4.15.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a9182b1c-33f0-4f74-974a-66e1bcc82cab"
+  },
+  "4.16.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "40acb059-d661-43f6-accc-1e9ca9f0537d"
+  },
+  "4.16.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b7891288-b708-4083-ab13-ed7779afc9a7"
+  },
+  "4.16.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "39f7eb95-2f20-4e4a-b84b-09c6ef32ec92"
+  },
+  "4.16.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9254bc1f-1839-4a88-ad61-18f7ac852ea8"
+  },
+  "4.16.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "900c4a12-0424-42f3-b422-7cf7a263879a"
+  },
+  "4.16.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a80e431d-bd04-438c-89c2-7eb30b2b251e"
+  },
+  "4.17.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "d76003fc-cdba-4320-bd6d-6189ed8e5d5e"
+  },
+  "4.17.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9ec1aa92-1718-45f4-a7f7-31a869e740e3"
+  },
+  "4.17.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "ed881bae-2b9e-4806-82af-d0667660100e"
+  },
+  "4.17.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "70939b63-893d-417b-b307-70f3dbb30c2a"
+  },
+  "4.17.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "94ffc99d-aca2-4c36-b2c5-551b1059d667"
+  },
+  "4.18.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "2be36df4-be3d-431f-bd74-e7196bbf8aae"
+  },
+  "4.18.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "4294df17-a249-4556-98a4-3356868e1dc7"
+  },
+  "4.18.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "92c1608d-ab63-4393-bbdf-cf99e110f51b"
+  },
+  "4.18.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "23389de6-4cc7-4197-94fe-1bfa3e455b6c"
+  },
+  "4.18.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "be84cd41-1203-4451-b3e4-bb28633c2af8"
+  },
+  "4.19.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "66a29ecd-d5d8-47e7-890c-a3efbe03ba3a"
+  },
+  "4.19.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "232bca37-cf44-4bf2-9a1c-484118fc9636"
+  },
+  "4.19.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b716ca9d-3824-4e65-a9ae-3c426d998d2e"
+  },
+  "4.2.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "324321ae-ecc9-4206-ba36-3fcfe2d18071"
+  },
+  "4.2.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "174b2b6f-6951-4615-abfd-17b7dff70508"
+  },
+  "4.2.1.3": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "e5690382-3876-4475-9029-6c70c8529aa4"
+  },
+  "4.2.1.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "603b2e28-cb19-45f9-9e49-1bb8ff029146"
+  },
+  "4.2.1.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "06c8cbac-8ef3-4b04-93ea-8bd07591a7af"
+  },
+  "4.20.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f0fd0667-42f1-4324-a898-8aa4d0b8e1e6"
+  },
+  "4.20.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "61aa6d6e-786e-49fc-a0da-ca9cdb1dfad9"
+  },
+  "4.20.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "23cbc6fc-6c51-4de1-9e49-f60d6983f21c"
+  },
+  "4.20.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "726cae4b-4320-4213-aebe-cabe42fc3280"
+  },
+  "4.21.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "7737fc99-17b1-4acb-8cf8-26f4b659c293"
+  },
+  "4.21.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "20aa00fc-a53b-4ee6-9f9e-87bf33791611"
+  },
+  "4.21.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "27fe14e4-9a6d-4179-bd1b-12fe397100bd"
+  },
+  "4.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "2c02e8b2-ffc6-46ad-b21b-5fb4dc72d15d"
+  },
+  "4.3.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "3601ee32-ef3b-4625-ab79-7a22d0ab888e"
+  },
+  "4.3.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "fd331aff-b428-4547-b84d-299a4837dc74"
+  },
+  "4.3.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "73ad18af-eb42-4b59-9e74-f2e1e634cef7"
+  },
+  "4.3.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "92048684-3e7e-4edc-b8fe-02166001c967"
+  },
+  "4.3.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5b68c3c8-decc-43a2-b30e-0db8adc1361b"
+  },
+  "4.4.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "443e32b3-da1a-4fd9-a49f-4a9cad57e255"
+  },
+  "4.4.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9ed89ac3-9109-48f7-83b6-a43f02a22156"
+  },
+  "4.4.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "e2afbd47-bdd6-4407-97ae-8f59e2085406"
+  },
+  "4.4.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "02f69f33-7bd6-4491-b21d-e5664372a7af"
+  },
+  "4.4.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f6c6811b-6c21-4af6-99fb-6c869cc715f1"
+  },
+  "4.4.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a3946007-f2e1-4e33-b448-0d693c56aba5"
+  },
+  "4.4.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "8282e6a2-7336-4c2c-9974-0976d6b840f9"
+  },
+  "4.5.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "d1afbedd-db55-426c-bd4b-4c2a7c7fe2dc"
+  },
+  "4.5.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "081710ff-8663-43d8-8396-ffa939cfda51"
+  },
+  "4.5.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "23858c97-1d2a-417d-800f-ce347a280277"
+  },
+  "4.6.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "92b9ac24-5a96-49a9-b97b-1004f67f1c5c"
+  },
+  "4.7.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "0ab37e3e-f3a1-490c-b8cd-9ecfe526d9ea"
+  },
+  "4.7.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "cf092a27-e4d6-4e60-9dcd-923538885c64"
+  },
+  "4.8.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9c31a047-f0b1-4b49-8d29-a91ed8b60acf"
+  },
+  "4.8.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "0b5e4983-05a9-47e8-b4de-8bda34d0b062"
+  },
+  "4.8.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "cb5e9b77-2704-47b2-9e5f-987ed59e9247"
+  },
+  "4.8.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f1e8b5c3-4831-482b-b8b5-a638b8559b2d"
+  },
+  "4.9.1.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "d6dcc158-351a-4fe5-8ae5-ceda7d7d4f78"
+  },
+  "4.9.10.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "e9e99e56-c5d5-41f2-af17-7bc308aa4ca1"
+  },
+  "4.9.10.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "edd7fad1-a2c5-488f-acf6-5d91b5680e94"
+  },
+  "4.9.2.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "817ce7ff-9138-4d40-a657-db69bd6a5968"
+  },
+  "4.9.2.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9f47fb58-e6ff-4915-ae86-3e97bda912c3"
+  },
+  "4.9.2.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "3ae09906-b396-4d57-802c-e3f69002d0fe"
+  },
+  "4.9.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "a76e9393-eb32-4841-bb6a-9f1828b5cffb"
+  },
+  "4.9.3.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "6428e015-b4cf-4be3-a4bf-78f868640a76"
+  },
+  "4.9.3.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5563939c-7afd-4eb2-b95f-57141c49b561"
+  },
+  "4.9.4.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "37b2b213-84b3-497c-9dc3-97642a2a6812"
+  },
+  "4.9.4.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "6e66a3d5-ec98-4747-bb78-d79e6e7d55c0"
+  },
+  "4.9.5.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "cbc6d047-d1be-4cec-b372-4c4754b1d08f"
+  },
+  "4.9.5.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "3eba92da-2acd-4f97-a5d9-65a0a4e2117d"
+  },
+  "4.9.5.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "448c8397-8b3c-48b6-aa56-41a3c57c7387"
+  },
+  "4.9.5.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "d2d48e96-8ada-44ac-8cb0-d09e0fbf9db0"
+  },
+  "4.9.6.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "b7118d9e-f526-4f23-bcb5-3fee8df6f0ce"
+  },
+  "4.9.6.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "aebe4d0b-30b5-43ce-ab4b-bc3ce89be1f6"
+  },
+  "4.9.6.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1a7aca76-8bc6-48a9-9d06-57fdf80abd61"
+  },
+  "4.9.7.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "696d43e3-3240-49f3-9304-3a18edd70047"
+  },
+  "4.9.8.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "fd3fe601-cb81-44d7-8f04-0cf775b288d8"
+  },
+  "4.9.8.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "67408ff4-9910-4308-af70-8015f5162c45"
+  },
+  "4.9.8.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "fdf2eb10-6b1c-4ea6-a57a-4d1915d91676"
+  },
+  "4.9.8.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "e321d9d3-f6c4-4b73-a3da-63fd2aa67c5f"
+  },
+  "4.9.9.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "773e43ea-c733-4d2c-8133-43993ed74492"
+  },
+  "4.9.9.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "11b7431c-ab17-4945-9a7b-058774a00995"
+  },
+  "4.9.9.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "8e83b6dd-b853-4eba-bd96-bc0213559b01"
+  },
+  "4.9.9.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "c7b9918e-2a95-4ecc-a995-c2143052aa39"
+  },
+  "5.1.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "79d9b2a2-6954-4838-a533-373288694690"
+  },
+  "5.1.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "76d9ea7b-1e9e-4c11-ba96-cdf498aafe58"
+  },
+  "5.1.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "c7d775e7-d4c7-45a0-9a89-d467f3a9ee42"
+  },
+  "5.10.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "1f0d1dc1-54bc-4732-8daa-a5d65211c1f1"
+  },
+  "5.10.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "8d96d003-e9fd-40c2-823b-d4bc3b4dd230"
+  },
+  "5.10.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "045c2c3a-6bab-4dbf-ae2d-42f06d27fa70"
+  },
+  "5.10.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "626dd728-7957-4cac-9243-a64d0d8c8e5a"
+  },
+  "5.11.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "2a3ed1b3-1f72-4908-9af8-39a07a572ccd"
+  },
+  "5.11.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "32c90b76-2c80-48b7-b205-e9a452221af9"
+  },
+  "5.11.3": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "8de333af-12bb-40c7-a82b-bf648a56038a"
+  },
+  "5.11.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "23e14f91-643d-4ecb-bfa2-fcfd004d9488"
+  },
+  "5.2.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "c2687456-fd03-4391-a575-6f0d9f124a71"
+  },
+  "5.3.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "604874f5-c089-4f04-bd1c-e3c3bbe36168"
+  },
+  "5.3.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "2fde52ce-2342-474b-9bb1-1075d8ae87dd"
+  },
+  "5.3.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "29627134-d9f0-475c-8a95-daac12a6c689"
+  },
+  "5.3.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "588aae19-0efb-4419-80c5-a7de47a8bc87"
+  },
+  "5.3.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "ba415203-742e-4699-b95f-f5c398f9f7c7"
+  },
+  "5.4.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "418e073a-febe-4788-bfb0-fe0c43dea329"
+  },
+  "5.4.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "06740f22-9c77-4ae8-ae57-0e2b00144b2d"
+  },
+  "5.4.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "1da69cae-203b-4ec9-8e80-684418879c09"
+  },
+  "5.5.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "c8c35809-3a96-43f5-ad61-e35f5ba0a604"
+  },
+  "5.5.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "da18b61a-4407-4c61-9b99-71c83cb9bb57"
+  },
+  "5.6.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "abd4ca4e-f863-4c17-907d-1b600abcfb0d"
+  },
+  "5.6.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "ca492fd2-e741-4284-a0cf-a95d1916e1f1"
+  },
+  "5.6.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "29661fc2-bf0d-44f0-ba22-739ab4907bb9"
+  },
+  "5.6.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "e62ca60a-e100-4f23-aa54-8760cf8a332a"
+  },
+  "5.6.5": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "fd8afaf2-1120-470a-b503-efd0569a6fd0"
+  },
+  "5.6.6": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "f9bab4a3-0a3f-4873-9eea-dbd77bc7ff2f"
+  },
+  "5.6.7": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "5d93b2d6-a530-4d76-b829-e0fda4d17478"
+  },
+  "5.6.8": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "67fb819b-36d1-416c-8a23-f5fe7e539cba"
+  },
+  "5.7.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "3f6499ba-5551-4b00-8a34-07cb521b11fe"
+  },
+  "5.8.1": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "bc1b9307-f511-41ed-931e-df6937f3054a"
+  },
+  "5.8.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "aac09b39-69d8-4e95-bc90-17a247b2bac5"
+  },
+  "5.8.3": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "9a771b16-574d-4b7f-80b2-b31e8dfcc473"
+  },
+  "5.8.4": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "MAJOR": false,
+    "NA": false
+   },
+   "template_english_optional": false,
+   "uuId": "97393a23-4b6c-446d-a007-a8a3992cec65"
+  },
+  "5.9.1": {
+   "isKo": true,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "KO": true
+   },
+   "template_english_optional": true,
+   "uuId": "cca76a7e-b61f-48e6-9cb7-0711d1393094"
+  },
+  "5.9.2": {
+   "isKo": false,
+   "per_score_english_optional": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "MAJOR": true,
+    "NA": true
+   },
+   "template_english_optional": true,
+   "uuId": "cef78ba6-6a8e-4c11-b627-a94a57799bec"
+  }
+ }
+}

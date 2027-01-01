@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuditDesk — rapports IFS &amp; BRCGS</title>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f5; --ink:#17242e; --ink-2:#51626f;
+  --line:#d7dee4; --brand:#0e6b6b; --brand-ink:#ffffff; --accent:#e8590c;
+  --ok:#1e7d32; --warn:#b26a00; --err:#c62828; --info:#1565c0;
+  --radius:12px; --radius-s:8px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 10px 30px rgba(16,42,67,.10);
+}
+[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17242e; --surface-2:#1e303d; --ink:#e8f0f4; --ink-2:#a8bcc8;
+  --line:#2b4354; --brand:#2a9d8f; --brand-ink:#08201d; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px;border-radius:4px}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--space-3);padding:10px var(--space-5);background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:var(--space-2);font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.brand svg{color:var(--brand)} .topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:42px;padding:8px 14px;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none;font-size:.95rem}
+.btn:hover{background:var(--surface-2)}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn--primary:hover{filter:brightness(1.07);background:var(--brand)}
+.btn--ghost{border-color:transparent;background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.badge--ok{color:var(--ok);border-color:var(--ok)} .badge--err{color:var(--err);border-color:var(--err)} .badge--warn{color:var(--warn);border-color:var(--warn)} .badge--brand{color:var(--brand);border-color:var(--brand)}
+main{max-width:1520px;margin:0 auto;padding:var(--space-4) var(--space-5) var(--space-6)}
+h1{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 var(--space-2);letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 var(--space-3)}
+.muted{color:var(--ink-2)} .small{font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--space-5)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4);margin:var(--space-4) 0}
+.choice{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);transition:transform .15s,border-color .15s}
+.choice:hover{transform:translateY(-2px)}
+.choice[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent)}
+.choice svg{color:var(--brand)} .choice strong{font-size:1.1rem}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:var(--space-4);text-align:center;background:var(--surface)}
+.drop.drag{border-color:var(--brand);background:var(--surface-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.or{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-4) 0;color:var(--ink-2);font-weight:700}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+label{display:block;font-weight:600;font-size:.9rem;margin:var(--space-3) 0 var(--space-1)}
+input[type=text],input[type=date],input[type=search],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical} textarea.tall{min-height:150px}
+.hint{background:var(--surface-2);border-left:4px solid var(--brand);padding:10px 12px;border-radius:0 var(--radius-s) var(--radius-s) 0;margin:var(--space-3) 0;font-size:.92rem}
+/* bandeau de statut toujours visible */
+.statusbar{position:sticky;top:61px;z-index:25;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-3)}
+.statusbar .row{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.pbar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);min-width:160px;flex:1}
+.pbar>i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.tabrow{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700}
+.tab.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+@media(max-width:1200px){.workspace{grid-template-columns:220px minmax(0,1fr)} .editor{grid-column:1/-1;position:static!important}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-3)}
+.panel h3{margin:0 0 var(--space-2);font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.navcol{position:sticky;top:150px;max-height:calc(100vh - 166px);overflow:auto}
+@media(max-width:1200px){.navcol{position:static;max-height:none}}
+.tree button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 10px;border:0;border-radius:var(--radius-s);background:transparent;color:var(--ink);font-weight:600;text-align:left}
+.tree button:hover,.tree button.active{background:var(--surface-2)}
+.tree button.active{box-shadow:inset 3px 0 0 var(--brand)}
+.issue{display:flex;gap:var(--space-2);padding:8px 10px;border-radius:var(--radius-s);margin-bottom:var(--space-2);font-size:.88rem;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);width:100%;text-align:left;color:var(--ink)}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px;background:var(--ink-2)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)} .dot.ok{background:var(--ok)}
+.listcol{max-height:calc(100vh - 166px);overflow:auto;padding-right:4px}
+@media(max-width:1200px){.listcol{max-height:60vh}}
+@media(max-width:800px){.listcol{max-height:none}}
+.rowbtn{display:flex;align-items:center;gap:var(--space-2);width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--ink)}
+.rowbtn:hover{background:var(--surface-2)}
+.rowbtn.sel{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 35%,transparent)}
+.rowbtn .no{font-weight:800;min-width:64px}
+.rowbtn .lbl{flex:1;color:var(--ink-2);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.82rem;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
+.schip.A{background:var(--ok);color:#fff;border-color:var(--ok)} .schip.B{background:#7cb342;color:#fff;border-color:#7cb342}
+.schip.C{background:var(--warn);color:#fff;border-color:var(--warn)} .schip.D,.schip.KO{background:var(--err);color:#fff;border-color:var(--err)}
+.schip.MAJOR{background:#6a1b9a;color:#fff;border-color:#6a1b9a}
+.editor{position:sticky;top:150px;max-height:calc(100vh - 166px);overflow:auto}
+.centerpane{position:sticky;top:150px;max-height:calc(100vh - 166px);overflow:auto}
+.reqtext{font-size:1.03rem;line-height:1.65;white-space:pre-wrap}
+.aidsec{margin-top:var(--space-4);border-top:1px solid var(--line);padding-top:var(--space-3)}
+.aidsec h4{margin:0 0 var(--space-2);font-size:.95rem;color:var(--brand)}
+.ongletxt{white-space:pre-wrap;font-size:.93rem;background:var(--surface-2);border-radius:var(--radius-s);padding:var(--space-3)}
+.workspace.navhide{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr)}
+.btn--collapse{min-width:30px;min-height:28px;padding:2px 6px;font-size:1rem;line-height:1;color:var(--ink-2);background:transparent;border-color:transparent;border-radius:999px}
+.btn--collapse:hover{background:var(--surface-2);color:var(--brand)}
+.workspace.navhide .navbody{display:none}
+#btnExpand{display:none} .workspace.navhide #btnExpand{display:inline-flex}
+.chhead{display:flex;align-items:center;gap:6px;width:100%}
+.chhead .tgl{font-size:.8rem;color:var(--ink-2);min-width:16px}
+.chrows{margin:2px 0 8px 10px}
+.rowbtn.prio1{border-left:6px solid var(--err)} .rowbtn.prio2{border-left:6px solid var(--warn)}
+.rowbtn.prio3{border-left:6px solid var(--info)} .rowbtn.prio4{border-left:6px solid var(--ok)}
+.reqrow{padding:7px 10px;margin-bottom:4px;font-size:.92rem}
+.reqrow .no{min-width:56px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;min-height:42px}
+.chip:hover{background:var(--surface-2)}
+.chip.sel-A{background:var(--ok);color:#fff;border-color:var(--ok)} .chip.sel-B{background:#7cb342;color:#fff;border-color:#7cb342}
+.chip.sel-C{background:var(--warn);color:#fff;border-color:var(--warn)} .chip.sel-D{background:var(--err);color:#fff;border-color:var(--err)}
+.chip.sel-NA{background:var(--ink-2);color:#fff;border-color:var(--ink-2)}
+.ednav{display:flex;gap:var(--space-2);margin-top:var(--space-3);flex-wrap:wrap}
+.toast{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--radius-s);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;max-width:min(480px,90vw)}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(8,20,28,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:var(--space-4)}
+.modal.open{display:flex} .modal .card{max-width:560px;width:100%}
+pre{background:var(--surface-2);padding:var(--space-3);border-radius:var(--radius-s);overflow:auto;font-size:.8rem}
+kbd{background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.85em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+    AuditDesk
+  </div>
+  <span class="badge">Prototype local · aucun envoi réseau</span>
+  <div class="spacer"></div>
+  <button class="btn btn--ghost" id="btnAI" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/></svg>
+    Assistant IA (bientôt)
+  </button>
+  <button class="btn" id="btnTheme" type="button">Thème</button>
+  <button class="btn" id="btnHome" type="button">Nouvel audit</button>
+</header>
+
+<main>
+  <section id="screen-start">
+    <h1>Démarrer un audit</h1>
+    <p class="muted">Choisis le standard, puis pars d'un rapport existant ou crée un rapport vierge. Tout reste sur cette machine ; les exports sont horodatés.</p>
+    <div class="choices" role="group" aria-label="Choix du standard">
+      <button type="button" class="choice" data-mode="ifs" aria-pressed="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <strong>IFS Food v8</strong><span class="muted">232 exigences, notes A–NA, score et % calculés en direct, .ifs rehashé à l'export.</span>
+      </button>
+      <button type="button" class="choice" data-mode="brc" aria-pressed="false">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>
+        <strong>BRCGS Issue 9</strong><span class="muted">Modèle F908 : champs balisés édités sans casser les content controls Word.</span>
+      </button>
+      <button type="button" class="choice" data-mode="both" aria-pressed="false">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+        <strong>Audit combiné</strong><span class="muted">IFS + BRCGS dans le même espace, onglets par standard.</span>
+      </button>
+    </div>
+
+    <div class="grid2">
+      <div class="card" id="drop-ifs">
+        <h2>Rapport IFS (.ifs)</h2>
+        <div class="drop" id="zone-ifs">
+          <p>Glisse un fichier <strong>.ifs</strong> ici</p>
+          <label class="btn btn--primary" for="file-ifs" style="display:inline-flex">Choisir un fichier</label>
+          <input type="file" id="file-ifs" accept=".ifs,application/json" hidden>
+        </div>
+        <div id="examples-ifs"></div>
+        <div class="or">ou</div>
+        <h3 style="margin:0">Créer un rapport IFS de zéro</h3>
+        <p class="muted small">232 exigences vides, dans l'ordre du référentiel. Renseigne l'entreprise ; le reste se complète dans l'espace de travail.</p>
+        <div class="grid2">
+          <div><label for="newCo">Raison sociale</label><input type="text" id="newCo" placeholder="Ex. Entreprise SAS"></div>
+          <div><label for="newCoid">n° COID (si connu)</label><input type="text" id="newCoid" placeholder="COID"></div>
+        </div>
+        <label style="font-weight:600"><input type="checkbox" id="newAllA" style="width:auto"> Noter A toutes les exigences
+        <span class="muted small">(phrases types FR/EN insérées sur les exigences à résumé pré-complété — à adapter)</span></label>
+        <p style="margin-top:14px"><button class="btn btn--primary" type="button" id="btnNewIfs">Créer le rapport vierge</button></p>
+      </div>
+      <div class="card" id="drop-brc">
+        <h2>Rapport BRCGS (.docx)</h2>
+        <div class="drop" id="zone-brc">
+          <p>Glisse un fichier <strong>.docx</strong> F908 ici</p>
+          <label class="btn btn--primary" for="file-brc" style="display:inline-flex">Choisir un fichier</label>
+          <input type="file" id="file-brc" accept=".docx" hidden>
+        </div>
+        <div id="examples-brc"></div>
+        <div class="or">ou</div>
+        <h3 style="margin:0">Créer un rapport BRCGS de zéro</h3>
+        <p class="muted small">Part d'un modèle F908 vierge officiel (champs vides) et remplis-le dans l'espace de travail.</p>
+        <p style="margin-top:14px"><button class="btn btn--primary" type="button" id="btnNewBrc">Créer depuis le modèle vierge</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-work" hidden>
+    <div class="statusbar">
+      <div class="row">
+        <strong id="work-title" style="font-size:1.1rem">Rapport</strong>
+        <span class="badge" id="work-hash"></span>
+        <span id="work-state"></span>
+        <div style="flex:1"></div>
+        <span id="work-actions"></span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="small muted" id="work-proglabel"></span>
+        <div class="pbar" role="progressbar" aria-label="Progression"><i id="work-prog" style="width:0%"></i></div>
+        <span id="work-badges"></span>
+      </div>
+    </div>
+    <div class="tabrow" id="work-tabs" role="tablist"></div>
+    <div class="workspace">
+      <aside class="panel navcol">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <button class="btn btn--collapse" type="button" id="btnExpand" aria-label="Déplier le menu" title="Déplier le menu">›</button>
+          <h3 id="tree-title" style="margin:0">Chapitres</h3>
+          <button class="btn btn--collapse" type="button" id="btnCollapse" aria-label="Replier le menu vers la gauche" title="Replier le menu (plus de place pour le texte)">‹</button>
+        </div>
+        <div class="navbody">
+        <div class="tree" id="tree"></div>
+        <p class="muted small"><span class="dot error" style="display:inline-block"></span> à corriger / déviation ·
+        <span class="dot warning" style="display:inline-block"></span> à compléter ·
+        <span class="dot ok" style="display:inline-block"></span> fait · <span style="color:var(--info)">■</span> NA</p>
+        <label for="flt">Afficher</label>
+        <select id="flt">
+          <option value="all">Tout</option>
+          <option value="todo">À compléter (sans note / vide)</option>
+          <option value="dev">Déviations uniquement</option>
+          <option value="na">NA uniquement</option>
+          <option value="mand">Obligatoires FT-IFS-07</option>
+          <option value="notext">Notées sans texte</option>
+        </select>
+        <label for="fltq">Recherche (n° ou mot)</label>
+        <input type="search" id="fltq" placeholder="ex. 4.18 ou allergène">
+        <h3 style="margin-top:18px">Validation</h3>
+        <div id="issues"><p class="muted small">Aucun problème détecté.</p></div>
+        <details style="margin-top:14px"><summary class="small" style="font-weight:700">FT-IFS-07, c'est quoi ?</summary>
+        <p class="muted small">Guide IFS « éléments obligatoires du rapport d'audit » (IFS Food v8). Il liste ce que tout rapport doit contenir : les <strong>49 exigences à résumé pré-complété</strong> et les <strong>23 champs obligatoires spécifiques</strong> (dates, nombres, exemples…). Le badge <span class="badge">FT-IFS-07</span> signale ces exigences : résumé FR + EN exigé par les relecteurs, champs structurés à ne pas laisser vides. FT-IFS-08 = guide des NA autorisés/interdits.</p></details>
+        <h3 style="margin-top:14px">Assistant IA</h3>
+        <p class="muted small">Branchement prévu (Gemini / Groq). Dans ce prototype, aucun texte n'est envoyé à un modèle.</p>
+      </div>
+      </aside>
+      <div class="listcol" id="center"></div>
+      <aside class="panel editor" id="editor"></aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="card">
+    <h2 id="aiTitle">Assistant IA — réglages (préparation)</h2>
+    <p class="muted">La clé reste dans ce navigateur (`localStorage`), jamais dans le code, et aucun envoi n'a lieu tant que le branchement n'est pas activé.</p>
+    <label for="aiProvider">Fournisseur</label>
+    <select id="aiProvider"><option value="">Aucun (mode déterministe)</option><option>Google Gemini</option><option>Groq</option></select>
+    <label for="aiKey">Clé API</label>
+    <input type="password" id="aiKey" placeholder="Collée ici uniquement" autocomplete="off">
+    <label for="aiModel">Modèle</label>
+    <input type="text" id="aiModel" placeholder="à compléter au branchement">
+    <p class="muted small">Actions prévues, sur validation explicite : améliorer un constat, traduire FR→EN, corriger, transformer des notes en paragraphe de clause. Seul le texte de l'item concerné serait envoyé.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn" type="button" id="aiClose">Fermer</button>
+      <button class="btn btn--primary" type="button" id="aiSave">Enregistrer la préférence</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const S = { mode:"ifs", ifs:null, brc:null, tab:"ifs", chapter:"all", filter:"all", q:"",
+            ifsData:null, brcData:null, selUuid:null, pendingScore:null, selField:null, openCh:{"1":true} };
+let toastTimer;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json(); if(!r.ok) throw new Error(j.error||"Erreur serveur"); return j;
+}
+function esc(v){ return String(v??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const DEVS=["B","C","D","KO","MAJOR"];
+const STARTER_FR="L'exigence est mise en œuvre sur la base des éléments examinés lors de l'évaluation. Les enregistrements vérifiés sont conformes aux dispositions prévues.";
+const STARTER_EN="The requirement is implemented based on the evidence reviewed during the evaluation. The records checked comply with the planned arrangements.";
+const DEV_FR="Déviation : ", DEV_EN="Deviation: ";
+
+if(localStorage.getItem("ad-theme")==="dark") document.documentElement.dataset.theme="dark";
+$("#btnTheme").onclick=()=>{ const h=document.documentElement, d=h.dataset.theme!=="dark"; h.dataset.theme=d?"dark":"light"; localStorage.setItem("ad-theme",d?"dark":"light"); };
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+  S.mode=b.dataset.mode;
+  document.querySelectorAll(".choice").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
+  $("#drop-ifs").style.display = S.mode==="brc" ? "none" : "";
+  $("#drop-brc").style.display = S.mode==="ifs" ? "none" : "";
+});
+document.querySelector(".choice").click();
+$("#flt").onchange=e=>{ S.filter=e.target.value; render(); };
+$("#fltq").oninput=e=>{ S.q=e.target.value.trim().toLowerCase(); render(); };
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); nextIncomplete(); }
+});
+$("#btnHome").onclick=()=>{ if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(true); }catch(e){} } $("#screen-start").hidden=false; $("#screen-work").hidden=true; };
+window.addEventListener("beforeunload",()=>{ if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(true); }catch(e){} } });
+$("#btnCollapse").onclick=()=>document.querySelector(".workspace").classList.add("navhide");
+$("#btnExpand").onclick=()=>document.querySelector(".workspace").classList.remove("navhide");
+function toggleFS(){
+  if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
+  else { document.documentElement.requestFullscreen().catch(()=>toast("Plein écran refusé par le navigateur (touche F11 possible).")); }
+}
+
+(async()=>{ try{
+  const ex = await api("/api/examples");
+  const mk=(name,host,kind)=>{ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.style.marginTop="8px"; b.textContent="Dossier courant : "+name;
+    b.onclick=()=>importPath(ex.dir+"/"+name,kind); host.appendChild(b); };
+  ex.files.forEach(n=>{ if(/\.ifs$/i.test(n)) mk(n,$("#examples-ifs"),"ifs"); if(/\.docx$/i.test(n)) mk(n,$("#examples-brc"),"brc"); });
+}catch(e){} })();
+
+(async()=>{ /* restauration d'une session precedente apres rechargement */
+  try{
+    const saved=JSON.parse(localStorage.getItem("ad-session")||"null"); if(!saved) return;
+    const btn=document.querySelector('[data-mode="'+(saved.mode||"ifs")+'"]'); if(btn) btn.click();
+    let okAny=false;
+    if(saved.ifs){ try{ const d=await api("/api/ifs/"+saved.ifs); S.ifs=saved.ifs; S.ifsData=d; okAny=true; }catch(e){} }
+    if(saved.brc){ try{ const d=await api("/api/brc/"+saved.brc); S.brc=saved.brc; S.brcData=d; okAny=true; }catch(e){} }
+    if(!okAny){ localStorage.removeItem("ad-session"); return; }
+    S.tab=saved.tab||(S.ifsData?"ifs":"brc"); S.selUuid=saved.selUuid||null; S.chapter=saved.chapter||"all";
+    if(S.ifsData&&!S.selUuid&&S.ifsData.scorings[0]) S.selUuid=S.ifsData.scorings[0].uuid;
+    if(S.brcData&&S.selField==null) S.selField=0;
+    openWork(); toast("Session précédente restaurée — aucun travail perdu.");
+  }catch(e){}
+})();
+async function importPath(path,kind){ const j=await api(`/api/${kind}/import`,{path}); onImported(kind,j); }
+async function importFile(file,kind){
+  const buf=new Uint8Array(await file.arrayBuffer()); let bin=""; buf.forEach(c=>{ bin+=String.fromCharCode(c); });
+  const j=await api(`/api/${kind}/import`,{filename:file.name, content_b64:btoa(bin)}); onImported(kind,j);
+}
+function onImported(kind,j){
+  if(kind==="ifs"){ S.ifs=j.session; S.ifsData=j; if(!S.selUuid&&j.scorings[0]) S.selUuid=j.scorings[0].uuid; }
+  else { S.brc=j.session; S.brcData=j; if(S.selField==null) S.selField=0; }
+  toast("Rapport importé : "+j.filename);
+  const needIfs=S.mode!=="brc", needBrc=S.mode!=="ifs";
+  if(S.tab!=="ifs"&&S.tab!=="brc") S.tab=kind;
+  if((!needIfs||S.ifs)&&(!needBrc||S.brc)) openWork();
+  else {
+    const reste = needIfs&&!S.ifs ? "le rapport IFS" : "le rapport BRCGS";
+    toast("Première partie prête. Il reste à créer ou importer "+reste+" pour ouvrir l'audit combiné.");
+  }
+}
+["ifs","brc"].forEach(kind=>{
+  const z=$("#zone-"+kind), inp=$("#file-"+kind);
+  inp.onchange=()=>{ if(inp.files[0]) importFile(inp.files[0],kind); };
+  ["dragover","dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.toggle("drag",ev==="dragover");
+    if(ev==="drop"&&e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0],kind); }));
+});
+$("#btnNewIfs").onclick=async()=>{
+  const j=await api("/api/ifs/new",{companyName:$("#newCo").value.trim(), companyCoid:$("#newCoid").value.trim(), noteAllA:$("#newAllA").checked});
+  S.tab="ifs"; onImported("ifs",j); toast("Rapport IFS vierge créé — 232 exigences à compléter.");
+};
+$("#btnNewBrc").onclick=async()=>{
+  const j=await api("/api/brc/new",{}); S.tab="brc"; onImported("brc",j); toast("Rapport BRCGS créé depuis le modèle vierge.");
+};
+
+const aiM=$("#aiModal");
+function openAI(){ $("#aiProvider").value=localStorage.getItem("ad-ai-provider")||""; $("#aiKey").value=localStorage.getItem("ad-ai-key")||""; $("#aiModel").value=localStorage.getItem("ad-ai-model")||""; aiM.classList.add("open"); }
+$("#btnAI").onclick=openAI; $("#aiClose").onclick=()=>aiM.classList.remove("open");
+$("#aiSave").onclick=()=>{ localStorage.setItem("ad-ai-provider",$("#aiProvider").value); localStorage.setItem("ad-ai-key",$("#aiKey").value); localStorage.setItem("ad-ai-model",$("#aiModel").value); aiM.classList.remove("open"); toast("Préférence IA enregistrée localement. Aucun envoi effectué."); };
+
+function openWork(){
+  $("#screen-start").hidden=true; $("#screen-work").hidden=false;
+  const tabs=[];
+  if(S.ifsData) tabs.push(["ifs","IFS Food v8"]);
+  if(S.brcData) tabs.push(["brc","BRCGS F908"]);
+  if(!tabs.length) return;
+  if(!tabs.some(t=>t[0]===S.tab)) S.tab=tabs[0][0];
+  $("#work-tabs").innerHTML=tabs.map(t=>`<button type="button" class="tab ${S.tab===t[0]?"active":""}" data-tab="${t[0]}" role="tab">${t[1]}</button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; S.chapter="all"; S.filter="all"; $("#flt").value="all"; render(); });
+  render();
+}
+function persistUI(){
+  try{ localStorage.setItem("ad-session", JSON.stringify({mode:S.mode, ifs:S.ifs, brc:S.brc, tab:S.tab, selUuid:S.selUuid, chapter:S.chapter})); }catch(e){}
+}
+function render(){ persistUI(); S.tab==="ifs" ? renderIFS() : renderBRC(); }
+function setIssues(list, go){
+  const host=$("#issues");
+  if(!list.length){ host.innerHTML='<p class="muted small">Aucun problème détecté.</p>'; return; }
+  host.innerHTML="";
+  list.slice(0,60).forEach(it=>{ const b=document.createElement("button"); b.type="button"; b.className="issue "+it.level;
+    b.innerHTML=`<span class="dot ${it.level}"></span><span><strong>${esc(it.no||it.alias||"")}</strong> — ${esc(it.msg)}</span>`;
+    b.onclick=()=>go(it); host.appendChild(b); });
+  if(list.length>60) host.innerHTML+=`<p class="muted small">… et ${list.length-60} autres</p>`;
+}
+async function doExport(kind){
+  const sid = kind==="ifs"?S.ifs:S.brc;
+  const j=await api(`/api/${kind}/${sid}/export`,{});
+  const a=document.createElement("a"); a.href=`/api/${kind}/${sid}/download`; a.download=j.file; document.body.appendChild(a); a.click(); a.remove();
+  toast("Export téléchargé : "+j.file+(j.hashValid!==undefined?` · hashes ${j.hashValid?"valides":"INVALides"}`:` · ${j.sdtCount} balises préservées`));
+  if(kind==="ifs"){ S.ifsData=await api(`/api/ifs/${S.ifs}`); renderIFS(); }
+}
+function nextIncomplete(){
+  if(S.tab!=="ifs"){ const b=$("#btnFNext"); if(b) b.click(); return; }
+  const d=S.ifsData; if(!d) return;
+  const nx=d.scorings.find(s=>!s.scoreId)||d.scorings.find(s=>s.isMandatory&&!s.fr.trim())||d.scorings.find(s=>s.priority===1);
+  if(nx){ if(nx.chapter&&S.chapter!=="all"&&S.chapter!==nx.chapter) S.chapter=nx.chapter; S.filter="all"; $("#flt").value="all"; selectReq(nx.uuid); }
+  else toast("Aucune exigence incomplète : tout est noté.");
+}
+function filt(s, ignoreChapter){
+  if(S.tab==="ifs"){
+    if(!ignoreChapter&&S.chapter!=="all"&&s.chapter!==S.chapter) return false;
+    if(S.filter==="todo"&&s.scoreId) return false;
+    if(S.filter==="dev"&&!DEVS.includes(s.scoreId)) return false;
+    if(S.filter==="na"&&s.scoreId!=="NA") return false;
+    if(S.filter==="mand"&&!s.isMandatory) return false;
+    if(S.filter==="notext"&&!(s.scoreId&&!s.fr.trim())) return false;
+    if(S.q&&!(s.no.toLowerCase().includes(S.q)||(s.hint||"").toLowerCase().includes(S.q)||(s.reqText||"").toLowerCase().includes(S.q)||(s.reqSection||"").toLowerCase().includes(S.q)||s.fr.toLowerCase().includes(S.q))) return false;
+    return true;
+  }
+  const v=(s.value||"").trim().toLowerCase();
+  const empty=!v||["select a date","choose a module","choose an item"].includes(v);
+  if(S.filter==="todo"&&!empty) return false;
+  if(S.filter==="dev") return true;
+  if(S.filter==="na"||S.filter==="mand"||S.filter==="notext") return false;
+  if(S.q&&!(s.alias.toLowerCase().includes(S.q)||(s.tag||"").toLowerCase().includes(S.q)||v.includes(S.q))) return false;
+  return true;
+}
+
+/* ===== IFS ===== */
+function renderIFS(){
+  const d=S.ifsData; if(!d) return;
+  const c=d.completion||{};
+  const center=$("#center"); center.className="panel centerpane";
+  $("#work-title").textContent="IFS — "+d.filename;
+  $("#work-hash").innerHTML = d.dirty ? '<span class="dot warning"></span> Modifications — hashes à l\u2019export'
+    : d.hashValid ? '<span class="dot ok"></span> Intégrité vérifiée' : '<span class="dot error"></span> Hashes invalides';
+  $("#work-hash").className="badge "+(d.dirty?"badge--warn":d.hashValid?"badge--ok":"badge--err");
+  const pct=c.total?Math.round(100*c.noted/c.total):0;
+  $("#work-prog").style.width=pct+"%";
+  $("#work-proglabel").textContent="Complétion : "+c.noted+"/"+c.total+" exigences notées ("+pct+" %)";
+  $("#work-badges").innerHTML=
+    '<span class="badge badge--brand">Score IFS estimé : '+(c.scorePreview??"—")+' %</span>'+
+    '<span class="badge">Obligatoires FT-IFS-07 : '+c.mandatoryDone+"/"+c.mandatoryTotal+'</span>'+
+    '<span class="badge '+(c.deviations?"badge--warn":"")+'">Déviations : '+c.deviations+'</span>'+
+    Object.entries(d.counts||{}).map(([k,v])=>'<span class="badge">'+esc(k)+" : "+v+'</span>').join(" ");
+  $("#work-actions").innerHTML='<button class="btn" type="button" id="btnFS">Plein écran</button> <button class="btn" type="button" id="btnNewYear">Démarrer la nouvelle année</button> <button class="btn btn--primary" type="button" id="expIfs">Exporter le .ifs</button>';
+  $("#expIfs").onclick=()=>doExport("ifs");
+  $("#btnFS").onclick=toggleFS;
+  $("#btnNewYear").onclick=async()=>{
+    if(!confirm("Transformer ce rapport N-1 en pré-rapport nouvelle année ?\n\n- NC de l'an dernier : note vidée, constat conservé dans la note interne « à revérifier »\n- Obligatoires et KO : sans note, à mettre à jour\n- NA reconduits (à confirmer), le reste stable en A avec son texte\n- Dates, participants, auditeurs et produits vus : réinitialisés")) return;
+    const r=await api("/api/ifs/"+S.ifs+"/newyear",{});
+    S.ifsData=r; S.selUuid="__rapport__"; S.chapter="all"; S.filter="all"; $("#flt").value="all"; S.pendingScore=null;
+    renderIFS(); toast("Pré-rapport nouvelle année prêt : pars des filtres « À compléter » et des ambres/rouges à gauche.");
+  };
+  $("#tree-title").textContent="Rapport et chapitres";
+  const rowHtml=s=>{
+    const dot = s.priority===1 ? "error" : s.priority===2 ? "warning" : s.priority===4 ? "ok" : "";
+    return '<button type="button" class="rowbtn reqrow prio'+(s.priority||2)+' '+(S.selUuid===s.uuid?"sel":"")+'" data-sel="'+s.uuid+'" title="'+esc(s.reqSection||"")+'">'
+      +'<span class="dot '+dot+'"></span><span class="no">'+esc(s.no)+'</span>'
+      +(s.isKO?'<span class="badge badge--err">KO</span>':"")
+      +(s.scoreId?'<span class="schip '+s.scoreId+'">'+esc(s.scoreId)+'</span>':'<span class="schip">à faire</span>')
+      +'</button>';
+  };
+  let treeHtml='<button type="button" class="'+(S.selUuid==="__rapport__"?"active":"")+'" data-act="rapport"><span>Rapport — informations</span><span class="badge">identité</span></button>';
+  treeHtml+='<button type="button" class="'+(S.chapter==="all"&&S.selUuid!=="__rapport__"?"active":"")+'" data-act="all"><span>Toutes les exigences</span><span class="badge">'+d.scorings.length+'</span></button>';
+  treeHtml+=d.chapters.map(ch=>{
+    const sub=d.scorings.filter(s=>s.chapter===ch);
+    const done=sub.filter(s=>s.scoreId).length, nc=sub.filter(s=>DEVS.includes(s.scoreId)).length;
+    const prio=sub.filter(s=>s.priority===1).length;
+    const open=!!S.openCh[ch];
+    let rows="";
+    if(open){
+      const vis=sub.filter(s=>filt(s,true));
+      rows='<div class="chrows">'+(vis.length?vis.map(rowHtml).join(""):'<p class="muted small" style="margin:4px 0">Rien dans ce filtre.</p>')+'</div>';
+    }
+    return '<button type="button" class="chhead '+(S.chapter===ch&&S.selUuid!=="__rapport__"?"active":"")+'" data-ch="'+ch+'"><span class="tgl">'+(open?"▾":"▸")+'</span><span style="flex:1">Chapitre '+ch+'</span><span class="badge '+(nc?"badge--warn":"")+'">'+done+"/"+sub.length+(nc?" · "+nc+" dev":"")+(prio?" · "+prio+" !":"")+'</span></button>'+rows;
+  }).join("");
+  $("#tree").innerHTML=treeHtml;
+  document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.act==="rapport"){ S.selUuid="__rapport__"; S.pendingScore=null; }
+    else { S.chapter="all"; const f=d.scorings[0]; if(f&&S.selUuid==="__rapport__") S.selUuid=f.uuid; S.pendingScore=null; }
+    renderIFS();
+  });
+  document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{
+    const ch=b.dataset.ch;
+    S.openCh[ch]=!S.openCh[ch];
+    S.chapter=ch;
+    const first=d.scorings.find(s=>s.chapter===ch);
+    if(first) S.selUuid=first.uuid;
+    S.pendingScore=null; renderIFS();
+  });
+  document.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>selectReq(b.dataset.sel));
+
+  if(S.selUuid==="__rapport__"){ renderRapportCenter(d); renderEditorIFS(); }
+  else { renderCenterIFS(d); renderEditorIFS(); }
+  setIssues(d.issues||[], it=>selectReq(it.uuid));
+}
+function renderRapportCenter(d){
+  const idHtml = d.identity.map(f=>{
+    let ctl;
+    if(f.kind==="area") ctl='<textarea id="q-'+esc(f.key)+'" data-q="'+esc(f.key)+'">'+esc(f.value)+'</textarea>';
+    else if(f.kind.startsWith("choice")) ctl='<select id="q-'+esc(f.key)+'" data-q="'+esc(f.key)+'">'+f.kind.split(":")[1].split(",").map(o=>'<option '+(o===f.value?"selected":"")+'>'+esc(o)+'</option>').join("")+'</select>';
+    else if(f.kind==="date") ctl='<input type="date" id="q-'+esc(f.key)+'" data-q="'+esc(f.key)+'" value="'+esc(f.value.slice(0,10))+'">';
+    else ctl='<input type="text" id="q-'+esc(f.key)+'" data-q="'+esc(f.key)+'" value="'+esc(f.value)+'">';
+    return '<div><label>'+esc(f.label)+'</label>'+ctl+'</div>';
+  }).join("");
+  $("#center").innerHTML='<h2 style="margin-top:0">Informations du rapport</h2>'
+    +'<p class="muted small">Identité, dates d\u2019audit et éléments obligatoires du profil (FT-IFS-07). Enregistre, puis choisis une exigence à gauche.</p>'
+    +'<div class="grid2">'+idHtml+'</div>'
+    +'<p style="margin-top:14px"><button class="btn btn--primary" type="button" id="saveId">Enregistrer les informations</button></p>';
+  $("#saveId").onclick=async()=>{
+    for(const el of document.querySelectorAll("[data-q]")){
+      const isList=["companyCountry"].includes(el.dataset.q);
+      await api("/api/ifs/"+S.ifs+"/question",{key:el.dataset.q,value:el.value,asList:isList});
+    }
+    toast("Informations du rapport enregistrées."); S.ifsData=await api("/api/ifs/"+S.ifs); renderIFS();
+  };
+}
+function renderCenterIFS(d){
+  const s=d.scorings.find(x=>x.uuid===S.selUuid);
+  const host=$("#center");
+  if(!s){ host.innerHTML='<p class="muted">Sélectionne une exigence à gauche.</p>'; return; }
+  const ong = s.onglets||{};
+  const aid = [["bonnesPratiques","Bonnes pratiques"],["questionsExemple","Questions d'exemple de l'auditeur"],["elementsAVerifier","Éléments à vérifier avant de noter"],["exemplesNonConformites","Exemples de non-conformités"]]
+    .filter(([k])=>ong[k]&&String(ong[k]).trim())
+    .map(([k,lab])=>'<section class="aidsec"><h4>'+lab+'</h4><div class="ongletxt">'+esc(ong[k])+'</div></section>').join("");
+  host.innerHTML='<p class="small muted" style="margin-top:0">Chapitre '+esc(s.chapter)+(s.reqSection?' · '+esc(s.reqSection):'')
+    +(s.isKO?' · <span class="badge badge--err">Exigence KO</span>':"")
+    +(s.isMandatory?' · <span class="badge">Élément obligatoire FT-IFS-07</span>':"")
+    +(s.isTemplate?' · <span class="badge badge--brand">Résumé pré-complété dans auditXpress</span>':"")+'</p>'
+    +'<h2 style="font-size:1.3rem">Exigence '+esc(s.no)+'</h2>'
+    +(s.reqText?'<div class="reqtext">'+esc(s.reqText)+'</div>':'<p class="muted">Texte non disponible pour cette exigence dans la source intégrée.</p>')
+    +(s.hint?'<div class="hint">'+esc(s.hint)+'</div>':"")
+    + aid
+    + (aid?"":'<p class="muted small">Aucun onglet d\u2019aide du guide pour cette exigence.</p>');
+}
+function selectReq(uuid){
+  if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(false); }catch(e){} }
+  S.selUuid=uuid; S.pendingScore=null;
+  const s=(S.ifsData.scorings||[]).find(x=>x.uuid===uuid);
+  if(s&&S.chapter!=="all"&&s.chapter!==S.chapter){ S.chapter=s.chapter; }
+  renderIFS();
+  const el=document.querySelector('[data-sel="'+uuid+'"]'); if(el) el.scrollIntoView({block:"nearest"});
+}
+function orderedVisible(){
+  return (S.ifsData.scorings||[]).filter(filt);
+}
+function renderEditorIFS(){
+  const d=S.ifsData, host=$("#editor");
+  const s=d.scorings.find(x=>x.uuid===S.selUuid);
+  if(!s){
+    const c=d.completion||{};
+    const devs=d.scorings.filter(x=>DEVS.includes(x.scoreId));
+    host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">Vue d’ensemble</h3>'
+      +'<p><span class="badge badge--brand">Score estimé : '+(c.scorePreview??"—")+' %</span></p>'
+      +'<p class="small">Notées : <strong>'+c.noted+"/"+c.total+'</strong><br>Obligatoires FT-IFS-07 complets : <strong>'+c.mandatoryDone+"/"+c.mandatoryTotal+'</strong><br>Déviations : <strong>'+c.deviations+'</strong></p>'
+      +(devs.length?'<h3 style="margin-top:14px">Déviations à traiter</h3>'+devs.slice(0,15).map(x=>'<button type="button" class="issue error" data-goto="'+x.uuid+'"><span class="dot error"></span><span><strong>'+esc(x.no)+'</strong> — note '+esc(x.scoreId)+'</span></button>').join(""):'<p class="muted small">Aucune déviation pour l’instant.</p>')
+      +'<p class="muted small">Choisis une exigence dans le menu de gauche pour rédiger sa fiche ici.</p>';
+    host.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>selectReq(b.dataset.goto));
+    return;
+  }
+  const cur=S.pendingScore||s.scoreId||"";
+  const ca=s.corrective||{};
+  const fieldReq=s.fieldReq||[];
+  const flat=s.fieldAnswers||{};
+  const getFA=k=>{ const v=flat[k]; return v&&typeof v==="object"?(v.answer??""):v??""; };
+  host.innerHTML=`
+    <h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">Exigence ${esc(s.no)}
+      ${s.isKO?'<span class="badge badge--err">KO</span>':""}${s.isMandatory?'<span class="badge">FT-IFS-07</span>':""}${s.isTemplate?'<span class="badge badge--brand">résumé pré-complété</span>':""}</h3>
+    <span class="small" style="font-weight:700">Note</span>
+    <div class="chips">${["A","B","C","D","NA"].map(g=>`<button type="button" class="chip ${cur===g?"sel-"+g:""}" data-g="${g}">${g}</button>`).join("")}
+      ${cur?`<button type="button" class="chip" data-g="">effacer</button>`:""}</div>
+    <div id="hdrNA"></div>
+    <label>Commentaire FR<textarea id="ed-fr" class="tall">${esc(s.fr)}</textarea></label>
+    <label>Commentaire EN<textarea id="ed-en" class="tall">${esc(s.en)}</textarea></label>
+    <label>Note interne<input type="text" id="ed-note" value="${esc(s.note)}"></label>
+    ${fieldReq.length?`<h3 style="margin-top:16px">Champs obligatoires (FT-IFS-07)</h3>`+fieldReq.map(f=>`<label>${esc(f.label)}<input type="text" data-fa="${esc(f.key)}" value="${esc(getFA(f.key))}"></label>`).join(""):""}
+    ${Object.keys(flat).length&&!fieldReq.length?`<details><summary class="small">Champs structurés existants (lecture)</summary><pre>${esc(JSON.stringify(flat,null,2))}</pre></details>`:""}
+    <div class="grid2">
+      <div><label>Correction<textarea id="ed-cc" style="min-height:64px">${esc(ca.correction||"")}</textarea></label></div>
+      <div><label>Action corrective<textarea id="ed-ca" style="min-height:64px">${esc(ca.correctiveAction||"")}</textarea></label></div>
+    </div>
+    <label><input type="checkbox" id="ed-cr" ${s.correctionRequired?"checked":""} style="width:auto"> Correction exigée</label>
+    <div class="ednav">
+      <button class="btn btn--primary" type="button" id="ed-save">Enregistrer la fiche</button>
+      <button class="btn" type="button" id="ed-prev">← Précédente</button>
+      <button class="btn" type="button" id="ed-next">Suivante →</button>
+      <button class="btn" type="button" id="ed-nexttodo">Suivante incomplète</button>
+    </div>
+    <p class="muted small">Astuce : en note <strong>A</strong> sur une exigence à résumé pré-complété, une phrase de départ FR/EN est proposée si le texte est vide — adapte-la au constat avant d'enregistrer.</p>`;
+  let serverDirty=false;
+  const naNote=()=>{ $("#hdrNA").innerHTML = cur==="NA" ? '<div class="hint">NA : la justification est obligatoire (FR). Vérifie que l\u2019exigence n\u2019est pas dans la liste des NA interdits (FT-IFS-08).</div>' : ""; };
+  naNote();
+  let asT=null;
+  const flushAuto=(keepalive)=>{
+    const fr=$("#ed-fr"); if(!fr) return Promise.resolve();
+    const fa={}; host.querySelectorAll("[data-fa]").forEach(el=>fa[el.dataset.fa]=el.value);
+    const payload={uuid:s.uuid, fr:fr.value, en:$("#ed-en").value, note:$("#ed-note").value,
+      correctionRequired:$("#ed-cr").checked, fieldAnswers:fa,
+      corrective:{correction:$("#ed-cc").value, correctiveAction:$("#ed-ca").value}};
+    if(S.pendingScore!==null) payload.scoreId=S.pendingScore;
+    S.pendingScore=null;
+    const opts={method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)};
+    if(keepalive) opts.keepalive=true;
+    return fetch("/api/ifs/"+S.ifs+"/scoring", opts).then(r=>r.json()).then(()=>{ serverDirty=false; }).catch(()=>{});
+  };
+  window.__flushAuto=flushAuto;
+  const auto=()=>{ clearTimeout(asT); asT=setTimeout(()=>flushAuto(false),900); };
+  host.querySelectorAll("#ed-fr,#ed-en,#ed-note,#ed-cc,#ed-ca,[data-fa]").forEach(el=>el.addEventListener("input",()=>{ serverDirty=true; auto(); }));
+  host.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    S.pendingScore=b.dataset.g; const g=b.dataset.g;
+    if(g==="A"&&s.isTemplate){
+      const fr=$("#ed-fr"), en=$("#ed-en");
+      if(fr&&!fr.value.trim()){ fr.value=STARTER_FR; }
+      if(en&&!en.value.trim()){ en.value=STARTER_EN; }
+      if(fr&&fr.value===STARTER_FR) toast("Phrase de départ A insérée — adapte-la au constat.");
+    }
+    if((g==="C"||g==="D")){
+      const fr=$("#ed-fr"), en=$("#ed-en");
+      if(fr&&!fr.value.trim()) fr.value=DEV_FR;
+      if(en&&!en.value.trim()) en.value=DEV_EN;
+    }
+    host.querySelectorAll("[data-g]").forEach(c=>{ c.className="chip"+(c.dataset.g===g&&g?" sel-"+g:""); });
+    naNote(); serverDirty=true; flushAuto(false);
+  });
+  $("#ed-save").onclick=async()=>{
+    const fa={}; host.querySelectorAll("[data-fa]").forEach(el=>fa[el.dataset.fa]=el.value);
+    const payload={uuid:s.uuid, fr:$("#ed-fr").value, en:$("#ed-en").value, note:$("#ed-note").value,
+      correctionRequired:$("#ed-cr").checked, fieldAnswers:fa,
+      corrective:{correction:$("#ed-cc").value, correctiveAction:$("#ed-ca").value}};
+    if(S.pendingScore!==null) payload.scoreId=S.pendingScore;
+    await api(`/api/ifs/${S.ifs}/scoring`,payload);
+    S.pendingScore=null;
+    S.ifsData=await api(`/api/ifs/${S.ifs}`);
+    renderIFS(); toast("Fiche "+s.no+" enregistrée — score et complétion mis à jour.");
+  };
+  const vis=orderedVisible(); const i=vis.findIndex(x=>x.uuid===s.uuid);
+  $("#ed-prev").onclick=()=>{ if(vis[i-1]) selectReq(vis[i-1].uuid); };
+  $("#ed-next").onclick=()=>{ if(vis[i+1]) selectReq(vis[i+1].uuid); };
+  $("#ed-nexttodo").onclick=nextIncomplete;
+}
+
+/* ===== BRCGS ===== */
+function renderBRC(){
+  const d=S.brcData; if(!d) return;
+  const ctr=$("#center"); ctr.className="listcol"; ctr.removeAttribute("style");
+  const vals=d.fields.map(f=>(f.value||"").trim().toLowerCase());
+  const filled=d.fields.filter(f=>{ const v=(f.value||"").trim().toLowerCase(); return v&&!["select a date","choose a module","choose an item","click or tap here to enter text."].includes(v); }).length;
+  $("#work-title").textContent="BRCGS F908 — "+d.filename;
+  $("#work-hash").textContent=d.fields.length+" champs du modèle";
+  $("#work-hash").className="badge";
+  const pct=d.fields.length?Math.round(100*filled/d.fields.length):0;
+  $("#work-prog").style.width=pct+"%";
+  $("#work-proglabel").textContent=`Complétion : ${filled}/${d.fields.length} champs remplis (${pct} %)`;
+  $("#work-badges").innerHTML=`<span class="badge ${filled<d.fields.length?"badge--warn":"badge--ok"}">Reste à remplir : ${d.fields.length-filled}</span>`;
+  $("#work-actions").innerHTML='<button class="btn" type="button" id="btnFS">Plein écran</button> <button class="btn btn--primary" type="button" id="expBrc">Exporter le .docx</button>';
+  $("#btnFS").onclick=toggleFS;
+  $("#expBrc").onclick=()=>doExport("brc");
+  $("#tree-title").textContent="Filtre rapide";
+  $("#tree").innerHTML=`<p class="muted small">Utilise « Afficher » et la recherche ci-dessous, puis clique sur un champ pour l'éditer à droite.</p>`;
+  const list=d.fields.filter(filt);
+  $("#center").innerHTML=`<p class="muted small">${list.length} champ(s) affiché(s).</p>`+
+    (list.length? list.map(f=>{ const v=(f.value||"").trim(); const empty=!v||["Select a date","Choose a module","Choose an item","Click or tap here to enter text."].includes(v);
+      return `<button type="button" class="rowbtn ${S.selField===f.index?"sel":""}" data-f="${f.index}">
+      <span class="dot ${empty?"warning":"ok"}"></span><span class="no" style="min-width:0;flex:1">${esc(f.alias)}</span>
+      <span class="lbl">${esc(empty?"— vide —":v.slice(0,60))}</span>
+      ${f.items&&f.items.length?'<span class="badge">liste</span>':""}</button>`;}).join("")
+    : '<p class="muted">Rien dans ce filtre.</p>');
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ S.selField=+b.dataset.f; renderBRC(); });
+  renderEditorBRC();
+  setIssues(d.issues||[], it=>{ S.selField=it.index; renderBRC(); });
+}
+function renderEditorBRC(){
+  const d=S.brcData, host=$("#editor");
+  const f=d.fields.find(x=>x.index===S.selField);
+  if(!f){ host.innerHTML='<h3>Éditeur</h3><p class="muted small">Sélectionne un champ dans la liste.</p>'; return; }
+  const isDate=/date/i.test(f.alias)||/^\d{4}-\d{2}-\d{2}/.test(f.value||"");
+  let ctl;
+  if(f.items&&f.items.length) ctl=`<select id="ed-fval"><option value="">—</option>${f.items.map(o=>`<option ${o===f.value?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else if(isDate&&(f.value===""||/^\d{4}-\d{2}-\d{2}/.test(f.value))) ctl=`<input type="date" id="ed-fval" value="${esc((f.value||"").slice(0,10))}">`;
+  else if((f.value||"").length>80) ctl=`<textarea id="ed-fval" class="tall">${esc(f.value)}</textarea>`;
+  else ctl=`<input type="text" id="ed-fval" value="${esc(f.value)}">`;
+  host.innerHTML=`<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">${esc(f.alias)}</h3>
+    <p class="muted small">Balise modèle : <code>${esc(f.tag||"—")}</code> · enregistrement automatique à la sortie du champ.</p>
+    <label>Valeur${ctl}</label>
+    <div class="ednav">
+      <button class="btn" type="button" id="f-prev">← Champ précédent</button>
+      <button class="btn" type="button" id="f-next">Champ suivant →</button>
+      <button class="btn" type="button" id="btnFNext">Prochain vide</button>
+    </div>`;
+  const save=async()=>{ await api(`/api/brc/${S.brc}/field`,{index:f.index,value:$("#ed-fval").value}); S.brcData=await api(`/api/brc/${S.brc}`); toast("Champ enregistré."); renderBRC(); };
+  $("#ed-fval").addEventListener("change",save);
+  const vis=d.fields.filter(filt); const i=vis.findIndex(x=>x.index===f.index);
+  $("#f-prev").onclick=()=>{ if(vis[i-1]){ S.selField=vis[i-1].index; renderBRC(); } };
+  $("#f-next").onclick=()=>{ if(vis[i+1]){ S.selField=vis[i+1].index; renderBRC(); } };
+  $("#btnFNext").onclick=()=>{ const nx=d.fields.find(x=>{ const v=(x.value||"").trim().toLowerCase(); return !v||["select a date","choose a module","choose an item"].includes(v); });
+    if(nx){ S.selField=nx.index; S.filter="all"; $("#flt").value="all"; renderBRC(); } else toast("Aucun champ vide."); };
+}
+</script>
+</body>
+</html>
