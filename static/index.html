@@ -393,7 +393,7 @@ async function doExport(kind){
   if(kind==="ifs"){ S.ifsData=await api(`/api/ifs/${S.ifs}`); renderIFS(); }
 }
 function nextIncomplete(){
-  if(S.tab!=="ifs"){ const b=$("#btnFNext"); if(b) b.click(); return; }
+  if(S.tab!=="ifs"){ const b=$("#btodo"); if(b) b.click(); return; }
   const d=S.ifsData; if(!d) return;
   const nx=d.scorings.find(s=>!s.scoreId)||d.scorings.find(s=>s.isMandatory&&!s.fr.trim())||d.scorings.find(s=>s.priority===1);
   if(nx){ if(nx.chapter&&S.chapter!=="all"&&S.chapter!==nx.chapter) S.chapter=nx.chapter; S.filter="all"; $("#flt").value="all"; selectReq(nx.uuid); }
@@ -634,61 +634,181 @@ function renderEditorIFS(){
 }
 
 /* ===== BRCGS ===== */
+function brcIsEmpty(v){
+  const s=(v||"").trim().toLowerCase();
+  return !s||s==="click or tap here to enter text."||s==="select a date"||s==="choose a module"||s==="choose an item";
+}
+function hlPreview(txt){
+  const escTxt=esc(txt);
+  return escTxt.replace(/(\[[^\]\n]*\]|yyyy-mm-dd|\(ref[^\n)]*\)|Click or tap here to enter text\.|Select a date|Choose an item|\b\d{4}-\d{2}-\d{2}\b|\b\d{2}\/\d{2}\/\d{4}\b|TODO|XXX)/g,'<mark style="background:#ffe58a;padding:0 2px;border-radius:3px">$1</mark>');
+}
+function hlItems(txt){
+  const ms=String(txt||"").match(/(\[[^\]\n]*\]|yyyy-mm-dd|\(ref[^\n)]*\)|Click or tap here to enter text\.|Select a date|Choose an item|\b\d{4}-\d{2}-\d{2}\b|\b\d{2}\/\d{2}\/\d{4}\b|TODO|XXX)/g)||[];
+  return [...new Set(ms)].slice(0,8);
+}
+function brcRow(type,id,label,status,sel){
+  const dot=status==="todo"?"warning":"ok";
+  return '<button type="button" class="rowbtn reqrow prio'+(status==="todo"?"2":"4")+(sel?" sel":"")+'" data-bsel="'+type+':'+id+'"><span class="dot '+dot+'"></span><span class="no" style="min-width:0;flex:1;font-weight:600">'+esc(label)+'</span></button>';
+}
 function renderBRC(){
   const d=S.brcData; if(!d) return;
-  const ctr=$("#center"); ctr.className="listcol"; ctr.removeAttribute("style");
-  const vals=d.fields.map(f=>(f.value||"").trim().toLowerCase());
-  const filled=d.fields.filter(f=>{ const v=(f.value||"").trim().toLowerCase(); return v&&!["select a date","choose a module","choose an item","click or tap here to enter text."].includes(v); }).length;
+  const center=$("#center"); center.className="panel centerpane";
+  if(!S.brcSelType&&d.narratives&&d.narratives[0]){ S.brcSelType="narr"; S.brcSelId=d.narratives[0].id; }
+  if(d.narratives[0]&&!Object.keys(S.openCh).some(k=>k[0]==="B")) S.openCh["B"+d.narratives[0].chapter]=true;
+  const narrDone=d.narratives.filter(b=>b.status==="done").length;
+  const sdtDone=d.sdt.filter(f=>!brcIsEmpty(f.value)).length;
   $("#work-title").textContent="BRCGS F908 — "+d.filename;
-  $("#work-hash").textContent=d.fields.length+" champs du modèle";
+  $("#work-hash").textContent="Section 3 : "+narrDone+"/"+d.narratives.length+" blocs rédigés";
   $("#work-hash").className="badge";
-  const pct=d.fields.length?Math.round(100*filled/d.fields.length):0;
+  const pct=d.narratives.length?Math.round(100*narrDone/d.narratives.length):0;
   $("#work-prog").style.width=pct+"%";
-  $("#work-proglabel").textContent=`Complétion : ${filled}/${d.fields.length} champs remplis (${pct} %)`;
-  $("#work-badges").innerHTML=`<span class="badge ${filled<d.fields.length?"badge--warn":"badge--ok"}">Reste à remplir : ${d.fields.length-filled}</span>`;
+  $("#work-proglabel").textContent="Blocs narratifs rédigés : "+narrDone+"/"+d.narratives.length+" ("+pct+" %)";
+  $("#work-badges").innerHTML='<span class="badge">Champs du modèle : '+sdtDone+"/"+d.sdt.length+'</span><span class="badge '+(d.narratives.length-narrDone?"badge--warn":"badge--ok")+'">Reste à rédiger : '+(d.narratives.length-narrDone)+'</span>';
   $("#work-actions").innerHTML='<button class="btn" type="button" id="btnFS">Plein écran</button> <button class="btn btn--primary" type="button" id="expBrc">Exporter le .docx</button>';
   $("#btnFS").onclick=toggleFS;
   $("#expBrc").onclick=()=>doExport("brc");
-  $("#tree-title").textContent="Filtre rapide";
-  $("#tree").innerHTML=`<p class="muted small">Utilise « Afficher » et la recherche ci-dessous, puis clique sur un champ pour l'éditer à droite.</p>`;
-  const list=d.fields.filter(filt);
-  $("#center").innerHTML=`<p class="muted small">${list.length} champ(s) affiché(s).</p>`+
-    (list.length? list.map(f=>{ const v=(f.value||"").trim(); const empty=!v||["Select a date","Choose a module","Choose an item","Click or tap here to enter text."].includes(v);
-      return `<button type="button" class="rowbtn ${S.selField===f.index?"sel":""}" data-f="${f.index}">
-      <span class="dot ${empty?"warning":"ok"}"></span><span class="no" style="min-width:0;flex:1">${esc(f.alias)}</span>
-      <span class="lbl">${esc(empty?"— vide —":v.slice(0,60))}</span>
-      ${f.items&&f.items.length?'<span class="badge">liste</span>':""}</button>`;}).join("")
-    : '<p class="muted">Rien dans ce filtre.</p>');
-  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ S.selField=+b.dataset.f; renderBRC(); });
-  renderEditorBRC();
-  setIssues(d.issues||[], it=>{ S.selField=it.index; renderBRC(); });
+  $("#tree-title").textContent="Rapport et chapitres";
+  /* --- arbre de gauche multi-niveaux --- */
+  const q=S.q||"";
+  const matchTxt=st=>(!q||st.toLowerCase().includes(q));
+  const onlyTodo=(S.filter==="todo"||S.filter==="dev");
+  let treeHtml="";
+  const rOpen=S.openBr!==false;
+  treeHtml+='<button type="button" class="chhead" data-btoggle="rapport"><span class="tgl">'+(rOpen?"▾":"▸")+'</span><span style="flex:1">Rapport — champs du modèle</span><span class="badge">'+sdtDone+"/"+d.sdt.length+'</span></button>';
+  if(rOpen){
+    treeHtml+='<div class="chrows">'+brcRow("rapport","","Informations du modèle","done",S.brcSelType==="rapport")+"</div>";
+    const fl=d.sdt.filter(f=>(!onlyTodo||brcIsEmpty(f.value))&&matchTxt(f.alias+" "+(f.value||"")));
+    treeHtml+='<div class="chrows">'+(fl.length?fl.map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):'<p class="muted small" style="margin:4px 0">Aucun champ dans ce filtre.</p>')+"</div>";
+  }
+  const secTitles={1:"Senior management commitment",2:"The food safety plan – HACCP",3:"Food safety and quality management system",4:"Site standards",5:"Product control",6:"Process control",7:"Personnel",8:"Production risk zones",9:"Requirements for traded products"};
+  for(let ch=1;ch<=9;ch++){
+    const blks=d.narratives.filter(b=>b.chapter===ch);
+    if(!blks.length) continue;
+    const done=blks.filter(b=>b.status==="done").length;
+    const open=!!S.openCh["B"+ch];
+    treeHtml+='<button type="button" class="chhead" data-btoggle="B'+ch+'"><span class="tgl">'+(open?"▾":"▸")+'</span><span style="flex:1">Chapitre '+ch+" — "+esc(secTitles[ch]||"")+'</span><span class="badge '+(done<blks.length?"badge--warn":"badge--ok")+'">'+done+"/"+blks.length+'</span></button>';
+    if(open){
+      const vis=blks.filter(b=>(!onlyTodo||b.status==="todo")&&matchTxt(b.title+" "+b.text));
+      treeHtml+='<div class="chrows">'+(vis.length?vis.map(b=>brcRow("narr",b.id,b.titleNo+" "+b.title.replace(/^\d+(\.\d+)*\.?\s+/,""),b.status,S.brcSelType==="narr"&&S.brcSelId===b.id)).join(""):'<p class="muted small" style="margin:4px 0">Rien dans ce filtre.</p>')+"</div>";
+    }
+  }
+  $("#tree").innerHTML=treeHtml;
+  document.querySelectorAll("[data-btoggle]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.btoggle;
+    if(k==="rapport") S.openBr=!(S.openBr!==false); else S.openCh[k]=!S.openCh[k];
+    renderBRC();
+  });
+  document.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{
+    const parts=b.dataset.bsel.split(":"); S.brcSelType=parts[0]; S.brcSelId=parts[1]===""?"":(parts[0]==="field"?+parts[1]:parts[1]);
+    renderBRC();
+  });
+  renderCenterBRC(d);
+  renderEditorBRC(d);
+  setIssues(d.issues||[], it=>{
+    if(it.kind==="narr"){ S.brcSelType="narr"; S.brcSelId=it.id; }
+    else { S.brcSelType="field"; S.brcSelId=it.index; S.openBr=true; }
+    renderBRC();
+  });
 }
-function renderEditorBRC(){
-  const d=S.brcData, host=$("#editor");
-  const f=d.fields.find(x=>x.index===S.selField);
-  if(!f){ host.innerHTML='<h3>Éditeur</h3><p class="muted small">Sélectionne un champ dans la liste.</p>'; return; }
-  const isDate=/date/i.test(f.alias)||/^\d{4}-\d{2}-\d{2}/.test(f.value||"");
-  let ctl;
-  if(f.items&&f.items.length) ctl=`<select id="ed-fval"><option value="">—</option>${f.items.map(o=>`<option ${o===f.value?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
-  else if(isDate&&(f.value===""||/^\d{4}-\d{2}-\d{2}/.test(f.value))) ctl=`<input type="date" id="ed-fval" value="${esc((f.value||"").slice(0,10))}">`;
-  else if((f.value||"").length>80) ctl=`<textarea id="ed-fval" class="tall">${esc(f.value)}</textarea>`;
-  else ctl=`<input type="text" id="ed-fval" value="${esc(f.value)}">`;
-  host.innerHTML=`<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">${esc(f.alias)}</h3>
-    <p class="muted small">Balise modèle : <code>${esc(f.tag||"—")}</code> · enregistrement automatique à la sortie du champ.</p>
-    <label>Valeur${ctl}</label>
-    <div class="ednav">
-      <button class="btn" type="button" id="f-prev">← Champ précédent</button>
-      <button class="btn" type="button" id="f-next">Champ suivant →</button>
-      <button class="btn" type="button" id="btnFNext">Prochain vide</button>
-    </div>`;
-  const save=async()=>{ await api(`/api/brc/${S.brc}/field`,{index:f.index,value:$("#ed-fval").value}); S.brcData=await api(`/api/brc/${S.brc}`); toast("Champ enregistré."); renderBRC(); };
-  $("#ed-fval").addEventListener("change",save);
-  const vis=d.fields.filter(filt); const i=vis.findIndex(x=>x.index===f.index);
-  $("#f-prev").onclick=()=>{ if(vis[i-1]){ S.selField=vis[i-1].index; renderBRC(); } };
-  $("#f-next").onclick=()=>{ if(vis[i+1]){ S.selField=vis[i+1].index; renderBRC(); } };
-  $("#btnFNext").onclick=()=>{ const nx=d.fields.find(x=>{ const v=(x.value||"").trim().toLowerCase(); return !v||["select a date","choose a module","choose an item"].includes(v); });
-    if(nx){ S.selField=nx.index; S.filter="all"; $("#flt").value="all"; renderBRC(); } else toast("Aucun champ vide."); };
+function renderCenterBRC(d){
+  const host=$("#center");
+  if(S.brcSelType==="rapport"){
+    const todo=d.sdt.filter(f=>brcIsEmpty(f.value));
+    host.innerHTML='<h2 style="margin-top:0">Champs du modèle — à compléter en priorité</h2>'
+      +'<p class="muted small">Ces champs (Section 1, non-conformités, tableaux administratifs) sont encore vides ou portent un placeholder. Clique sur un champ pour l\u2019éditer à droite.</p>'
+      +(todo.length?todo.slice(0,40).map(f=>brcRow("field",f.index,f.alias,"todo",false)).join(""):'<p class="small">Tous les champs du modèle sont remplis.</p>');
+    host.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bsel.split(":"); S.brcSelType=p[0]; S.brcSelId=+p[1]; renderBRC(); });
+    return;
+  }
+  if(S.brcSelType==="field"){
+    const f=d.sdt.find(x=>x.index===S.brcSelId);
+    if(!f){ host.innerHTML='<p class="muted">Champ introuvable.</p>'; return; }
+    host.innerHTML='<p class="small muted" style="margin-top:0">Champ du modèle F908</p><h2 style="margin-top:0">'+esc(f.alias)+'</h2>'
+      +'<p class="small">Valeur actuelle du rapport :</p><div class="ongletxt">'+(f.value?esc(f.value):'<span class="muted">(vide)</span>')+'</div>'
+      +'<p class="muted small">Édite la valeur dans le panneau de droite. Les listes déroulantes sont limitées aux valeurs autorisées par le modèle.</p>';
+    return;
+  }
+  const b=d.narratives.find(x=>x.id===S.brcSelId);
+  if(!b){ host.innerHTML='<p class="muted">Sélectionne un bloc narratif à gauche.</p>'; return; }
+  const lang=S.brcLang||"fr";
+  const clauses=b.clausesRef||[];
+  const gi=b.groupIntro||{};
+  let html='<p class="small muted" style="margin-top:0">Chapitre '+b.chapter+" · "+esc(b.sectionTitle||"")+'</p>';
+  html+='<h2 style="margin-top:0">'+esc(b.title)+'</h2>';
+  if(b.sectionIntent) html+='<details class="aidsec"><summary class="small" style="font-weight:700">Exigence générale du chapitre (statement of intent)</summary><div class="ongletxt" style="margin-top:8px">'+esc(b.sectionIntent)+'</div></details>';
+  const introTxt=lang==="fr"?(gi.intro_fr||gi.intro_en):(gi.intro_en||gi.intro_fr);
+  if(introTxt) html+='<details class="aidsec" open><summary class="small" style="font-weight:700">Introduction du groupe '+esc(b.titleNo)+'</summary><div class="ongletxt" style="margin-top:8px">'+esc(introTxt)+'</div></details>';
+  html+='<div class="aidsec"><span class="small" style="font-weight:700">Texte officiel des clauses du bloc ('+clauses.length+') : </span>'
+    +'<button type="button" class="btn btn--ghost" id="lgFR" style="min-height:32px">FR</button><button type="button" class="btn btn--ghost" id="lgEN" style="min-height:32px">EN</button></div>';
+  html+=clauses.map((c,i)=>{
+    const req=lang==="fr"?(c.req_fr||c.req_en):(c.req_en||c.req_fr);
+    return '<details class="aidsec"'+(i===0?" open":"")+'><summary class="small" style="font-weight:700">Clause '+esc(c.id)+'</summary>'
+      +'<div class="ongletxt" style="margin-top:8px;white-space:pre-wrap">'+esc(req)+'</div>'
+      +(c.interp?'<div class="ongletxt" style="margin-top:8px;white-space:pre-wrap"><strong>Interprétation :</strong> '+esc(c.interp)+'</div>':"")
+      +'</details>';
+  }).join("");
+  if(!clauses.length) html+='<p class="muted small">Aucune clause du référentiel ne correspond exactement à ce bloc.</p>';
+  host.innerHTML=html;
+  const bFR=$("#lgFR"), bEN=$("#lgEN");
+  if(bFR) bFR.onclick=()=>{ S.brcLang="fr"; renderCenterBRC(d); };
+  if(bEN) bEN.onclick=()=>{ S.brcLang="en"; renderCenterBRC(d); };
 }
+function renderEditorBRC(d){
+  const host=$("#editor");
+  if(S.brcSelType==="rapport"||!S.brcSelType){
+    const narrDone=d.narratives.filter(b=>b.status==="done").length;
+    const sdtDone=d.sdt.filter(f=>!brcIsEmpty(f.value)).length;
+    host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">Vue d\u2019ensemble BRCGS</h3>'
+      +'<p class="small">Blocs narratifs (Section 3) : <strong>'+narrDone+"/"+d.narratives.length+'</strong><br>Champs du modèle : <strong>'+sdtDone+"/"+d.sdt.length+'</strong></p>'
+      +'<p class="muted small">Choisis un bloc dans un chapitre à gauche pour rédiger son paragraphe ici. Les éléments à compléter sont surlignés en jaune dans l\u2019aperçu.</p>';
+    return;
+  }
+  if(S.brcSelType==="field"){
+    const f=d.sdt.find(x=>x.index===S.brcSelId);
+    if(!f){ host.innerHTML='<p class="muted small">Champ introuvable.</p>'; return; }
+    const isDate=/date/i.test(f.alias)||/^\d{4}-\d{2}-\d{2}/.test(f.value||"");
+    let ctl;
+    if(f.items&&f.items.length) ctl='<select id="ed-fval"><option value="">—</option>'+f.items.map(o=>'<option '+(o===f.value?"selected":"")+'>'+esc(o)+'</option>').join("")+'</select>';
+    else if(isDate&&(f.value===""||/^\d{4}-\d{2}-\d{2}/.test(f.value))) ctl='<input type="date" id="ed-fval" value="'+esc((f.value||"").slice(0,10))+'">';
+    else if((f.value||"").length>80) ctl='<textarea id="ed-fval" class="tall">'+esc(f.value)+'</textarea>';
+    else ctl='<input type="text" id="ed-fval" value="'+esc(f.value)+'">';
+    host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">'+esc(f.alias)+'</h3>'
+      +'<p class="muted small">Champ du modèle F908 — enregistré à la sortie du champ.</p><label>Valeur'+ctl+'</label>';
+    $("#ed-fval").addEventListener("change",async()=>{
+      await api("/api/brc/"+S.brc+"/field",{index:f.index,value:$("#ed-fval").value});
+      S.brcData=await api("/api/brc/"+S.brc); toast("Champ enregistré."); renderBRC();
+    });
+    return;
+  }
+  /* bloc narratif */
+  const b=d.narratives.find(x=>x.id===S.brcSelId);
+  if(!b){ host.innerHTML='<p class="muted small">Bloc introuvable.</p>'; return; }
+  host.innerHTML='<h3 style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.05rem">Paragraphe du rapport</h3>'
+    +'<p class="muted small">'+esc(b.titleNo)+' — le texte officiel et les interprétations sont au centre ; rédige le constat ici. Enregistrement automatique après la frappe.</p>'
+    +'<label>Texte du paragraphe<textarea id="ed-btext" class="tall" style="min-height:220px">'+esc(b.text)+'</textarea></label>'
+    +'<div id="hlchips"></div>'
+    +'<label>Aperçu (éléments à compléter surlignés)</label><div class="ongletxt" id="hlpreview" style="min-height:110px"></div>'
+    +'<div class="ednav"><button class="btn btn--primary" type="button" id="bsave">Enregistrer le paragraphe</button>'
+    +'<button class="btn" type="button" id="bprev">← Bloc précédent</button><button class="btn" type="button" id="bnext">Bloc suivant →</button>'
+    +'<button class="btn" type="button" id="btodo">Prochain bloc vide</button></div>';
+  const ta=$("#ed-btext"), pv=$("#hlpreview"), chips=$("#hlchips");
+  const upd=()=>{
+    pv.innerHTML=hlPreview(ta.value)||'<span class="muted">(vide)</span>';
+    const items=hlItems(ta.value);
+    chips.innerHTML=items.length?'<p class="small" style="margin:8px 0"><span class="badge badge--warn">À compléter : '+items.map(esc).join(" · ")+'</span></p>':'<p class="small" style="margin:8px 0"><span class="badge badge--ok">Aucun placeholder détecté</span></p>';
+  };
+  upd();
+  let asT=null;
+  const saveSlow=async()=>{ await api("/api/brc/"+S.brc+"/clause",{blockId:b.id,text:ta.value}); };
+  ta.addEventListener("input",()=>{ upd(); clearTimeout(asT); asT=setTimeout(saveSlow,900); });
+  $("#bsave").onclick=async()=>{ clearTimeout(asT); await saveSlow(); S.brcData=await api("/api/brc/"+S.brc); renderBRC(); toast("Paragraphe "+b.titleNo+" enregistré."); };
+  const vis=d.narratives; const i=vis.findIndex(x=>x.id===b.id);
+  $("#bprev").onclick=()=>{ if(vis[i-1]){ S.brcSelType="narr"; S.brcSelId=vis[i-1].id; S.openCh["B"+vis[i-1].chapter]=true; renderBRC(); } };
+  $("#bnext").onclick=()=>{ if(vis[i+1]){ S.brcSelType="narr"; S.brcSelId=vis[i+1].id; S.openCh["B"+vis[i+1].chapter]=true; renderBRC(); } };
+  $("#btodo").onclick=()=>{ const nx=d.narratives.find(x=>x.status==="todo"); if(nx){ S.brcSelType="narr"; S.brcSelId=nx.id; S.openCh["B"+nx.chapter]=true; renderBRC(); } else toast("Aucun bloc vide."); };
+  window.__flushAuto=null;
+}
+
 </script>
 </body>
 </html>

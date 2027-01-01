@@ -62,6 +62,11 @@ IFS_IDENTITY_FIELDS = [
 ]
 
 KO_LIST = sorted(IFSReport.KO_REQUIREMENTS)
+try:
+    _BRCREF = json.loads((ROOT / "engine" / "brcgs_reference.json").read_text(encoding="utf-8"))["sections"]
+except Exception:  # noqa: BLE001
+    _BRCREF = []
+_BRC_BY_NO = {int(x["no"]): x for x in _BRCREF}
 STARTER_FR = ("L'exigence est mise en œuvre sur la base des éléments examinés lors de "
               "l'évaluation. Les enregistrements vérifiés sont conformes aux dispositions prévues.")
 STARTER_EN = ("The requirement is implemented based on the evidence reviewed during the "
@@ -359,16 +364,45 @@ def start_new_year(sess: dict) -> None:
     sess["hashInit"] = True
 
 
+def _brc_status(text: str) -> str:
+    v = (text or "").strip().lower()
+    if not v or v in ("click or tap here to enter text.", "select a date"):
+        return "todo"
+    return "done"
+
+
 def brc_overview(sess: dict) -> dict:
     fields = sess["fields"]
     issues = []
     for f in fields:
         v = (f["value"] or "").strip()
-        if v.lower() in ("select a date", "choose a module", "choose an item", "", "click or tap here to enter text."):
+        if v.lower() in ("select a date", "choose a module", "choose an item", "",
+                         "click or tap here to enter text."):
             if f["items"] or f["tag"].isupper():
-                issues.append({"level": "warning", "index": f["index"], "alias": f["alias"],
-                               "msg": "Valeur vide ou placeholder non remplacé"})
-    return {"kind": "brc", "filename": sess["filename"], "fields": fields, "issues": issues}
+                issues.append({"level": "warning", "kind": "sdt", "index": f["index"],
+                               "alias": f["alias"], "msg": "Champ du modèle vide ou placeholder"})
+    narratives = []
+    for b in sess.get("narratives") or []:
+        sec = _BRC_BY_NO.get(b["chapter"], {})
+        tno = b["titleNo"]
+        clauses = [c for c in sec.get("clauses", [])
+                   if c["id"] == tno or c["id"].startswith(tno + ".")]
+        status = _brc_status(b["text"])
+        narratives.append({
+            **b,
+            "status": status,
+            "clausesRef": clauses,
+            "groupIntro": (sec.get("groups") or {}).get(tno, {}),
+            "sectionTitle": sec.get("title", ""),
+            "sectionIntent": sec.get("statement_of_intent", ""),
+            "sectionInterp": sec.get("section_intro_interp", ""),
+        })
+        if status == "todo":
+            issues.append({"level": "warning", "kind": "narr", "id": b["id"],
+                           "alias": b["titleNo"] + " " + b["title"],
+                           "msg": "Paragraphe narratif vide ou placeholder"})
+    return {"kind": "brc", "filename": sess["filename"], "sdt": fields,
+            "narratives": narratives, "issues": issues}
 
 
 def _save_session_by_obj(sess: dict) -> None:
@@ -398,6 +432,7 @@ def _save_session(sid: str) -> None:
             data = {"kind": "brc", "filename": sess["filename"],
                     "data_b64": base64.b64encode(sess["data"]).decode("ascii"),
                     "edits": {str(k): v for k, v in (sess.get("edits") or {}).items()},
+                    "narr_edits": sess.get("narr_edits") or {},
                     "last_export": sess.get("last_export")}
         (SESSIONS_DIR / f"{sid}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except Exception:  # noqa: BLE001 - la persistance ne doit jamais casser l'edition
@@ -423,7 +458,13 @@ def _load_sessions() -> int:
                 for flds in fields:
                     if flds["index"] in edits:
                         flds["value"] = edits[flds["index"]]
+                narr = brc_docx.parse_narratives(raw)
+                narr_edits = data.get("narr_edits") or {}
+                for b in narr:
+                    if b["id"] in narr_edits:
+                        b["text"] = narr_edits[b["id"]]
                 SESSIONS[sid] = {"kind": "brc", "data": raw, "fields": fields, "edits": edits,
+                                 "narr_edits": narr_edits, "narratives": narr,
                                  "filename": data.get("filename", "rapport.docx"),
                                  "last_export": data.get("last_export")}
             else:
@@ -555,7 +596,9 @@ class Handler(BaseHTTPRequestHandler):
                 fields = brc_docx.inventory(data)
                 sid = uuid.uuid4().hex[:12]
                 SESSIONS[sid] = {"kind": "brc", "data": data, "fields": fields,
-                                 "edits": {}, "filename": "nouveau-rapport-brcgs.docx"}
+                                 "edits": {}, "narr_edits": {},
+                                 "narratives": brc_docx.parse_narratives(data),
+                                 "filename": "nouveau-rapport-brcgs.docx"}
                 _save_session(sid)
                 return self._json({"session": sid, **brc_overview(SESSIONS[sid])})
             if parts[:2] == ["api", "ifs"] and len(parts) == 3 and parts[2] == "import":
@@ -574,7 +617,9 @@ class Handler(BaseHTTPRequestHandler):
                 fields = brc_docx.inventory(data)
                 sid = uuid.uuid4().hex[:12]
                 SESSIONS[sid] = {"kind": "brc", "data": data, "fields": fields,
-                                 "edits": {}, "filename": name}
+                                 "edits": {}, "narr_edits": {},
+                                 "narratives": brc_docx.parse_narratives(data),
+                                 "filename": name}
                 _save_session(sid)
                 return self._json({"session": sid, **brc_overview(SESSIONS[sid])})
             if len(parts) == 4 and parts[0] == "api" and parts[1] == "ifs":
@@ -642,6 +687,14 @@ class Handler(BaseHTTPRequestHandler):
                             f["value"] = str(payload.get("value", ""))
                     _save_session(parts[2])
                     return self._json({"ok": True})
+                if parts[3] == "clause":
+                    bid = str(payload.get("blockId", ""))
+                    sess.setdefault("narr_edits", {})[bid] = str(payload.get("text", ""))
+                    for b in sess.get("narratives") or []:
+                        if b["id"] == bid:
+                            b["text"] = str(payload.get("text", ""))
+                    _save_session(parts[2])
+                    return self._json({"ok": True})
                 if parts[3] == "export":
                     out = brc_export(sess)
                     # controle: le docx reexporte se relit et les tags sont toujours presents
@@ -655,6 +708,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def brc_export(sess: dict) -> Path:
     data = brc_docx.apply_edits(sess["data"], sess["edits"])
+    if sess.get("narr_edits"):
+        data = brc_docx.apply_narrative_edits(data, sess["narr_edits"])
     stamp = time.strftime("%Y%m%d-%H%M%S")
     base = Path(sess["filename"]).stem or "rapport"
     safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in base)[:60]
