@@ -81,6 +81,7 @@ textarea{min-height:84px;resize:vertical} textarea.tall{min-height:150px}
 .rowbtn:hover{background:var(--surface-2)}
 .rowbtn.sel{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 35%,transparent)}
 .rowbtn .no{font-weight:800;min-width:64px}
+.rowbtn .no{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowbtn .lbl{flex:1;color:var(--ink-2);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .schip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.82rem;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
 .schip.A{background:var(--ok);color:#fff;border-color:var(--ok)} .schip.B{background:#7cb342;color:#fff;border-color:#7cb342}
@@ -762,10 +763,10 @@ function renderBRC(){
       const gopen=!!(S.openBrGroups&&S.openBrGroups[g]);
       const gtodo=groups[g].filter(f=>brcIsEmpty(f.value)).length;
       return '<button type="button" class="chhead" data-bgroup="'+esc(g)+'"><span class="tgl">'+(gopen?"▾":"▸")+'</span><span style="flex:1;font-size:.92rem">'+esc(g)+'</span><span class="badge '+(gtodo?"badge--warn":"badge--ok")+'">'+groups[g].length+(gtodo?" · "+gtodo+" vide(s)":"")+'</span></button>'
-        +(gopen?groups[g].map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):"");
+        +(gopen?groups[g].map(f=>brcRow("field",f.index,f.alias.length>30?f.alias.slice(0,29)+"…":f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):"");
     }).join(""):'<p class="muted small" style="margin:4px 0">Aucune rubrique dans ce filtre.</p>')+"</div>";
   }
-  const secTitles={1:"Senior management commitment",2:"The food safety plan – HACCP",3:"Food safety and quality management system",4:"Site standards",5:"Product control",6:"Process control",7:"Personnel",8:"Production risk zones",9:"Requirements for traded products"};
+  const secTitles={1:"Engagement direction",2:"Plan HACCP",3:"Système de management",4:"Standards du site",5:"Maîtrise produit",6:"Maîtrise procédé",7:"Personnel",8:"Zones à risque",9:"Produits négociés"};
   for(let ch=1;ch<=9;ch++){
     const blks=d.narratives.filter(b=>b.chapter===ch);
     if(!blks.length) continue;
@@ -774,7 +775,7 @@ function renderBRC(){
     treeHtml+='<button type="button" class="chhead" data-btoggle="B'+ch+'"><span class="tgl">'+(open?"▾":"▸")+'</span><span style="flex:1">Chapitre '+ch+" — "+esc(secTitles[ch]||"")+'</span><span class="badge '+(done<blks.length?"badge--warn":"badge--ok")+'">'+done+"/"+blks.length+'</span></button>';
     if(open){
       const vis=blks.filter(b=>(!onlyTodo||b.status==="todo")&&matchTxt(b.title+" "+b.text));
-      treeHtml+='<div class="chrows">'+(vis.length?vis.map(b=>brcRow("narr",b.id,b.titleNo+" "+b.title.replace(/^\d+(\.\d+)*\.?\s+/,""),b.status,S.brcSelType==="narr"&&S.brcSelId===b.id)).join(""):'<p class="muted small" style="margin:4px 0">Rien dans ce filtre.</p>')+"</div>";
+      treeHtml+='<div class="chrows">'+(vis.length?vis.map(b=>brcRow("narr",b.id,b.titleNo,b.status,S.brcSelType==="narr"&&S.brcSelId===b.id)).join(""):'<p class="muted small" style="margin:4px 0">Rien dans ce filtre.</p>')+"</div>";
     }
   }
   $("#tree").innerHTML=treeHtml;
