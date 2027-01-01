@@ -434,6 +434,8 @@ def _save_session(sid: str) -> None:
                     "edits": {str(k): v for k, v in (sess.get("edits") or {}).items()},
                     "narr_edits": sess.get("narr_edits") or {},
                     "last_export": sess.get("last_export")}
+        data["saved_at"] = time.time()
+        sess["_saved_at"] = data["saved_at"]
         (SESSIONS_DIR / f"{sid}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except Exception:  # noqa: BLE001 - la persistance ne doit jamais casser l'edition
         pass
@@ -450,6 +452,7 @@ def _load_sessions() -> int:
                 r.assign_requirement_numbers(verify=False)
                 SESSIONS[sid] = {"kind": "ifs", "report": r, "filename": data.get("filename", "rapport.ifs"),
                                  "hashInit": data.get("hashInit", True), "dirty": data.get("dirty", False),
+                                 "_saved_at": data.get("saved_at"),
                                  "last_export": data.get("last_export")}
             elif data.get("kind") == "brc":
                 raw = base64.b64decode(data["data_b64"])
@@ -466,6 +469,7 @@ def _load_sessions() -> int:
                 SESSIONS[sid] = {"kind": "brc", "data": raw, "fields": fields, "edits": edits,
                                  "narr_edits": narr_edits, "narratives": narr,
                                  "filename": data.get("filename", "rapport.docx"),
+                                 "_saved_at": data.get("saved_at"),
                                  "last_export": data.get("last_export")}
             else:
                 continue
@@ -545,6 +549,12 @@ class Handler(BaseHTTPRequestHandler):
                         if p.suffix.lower() in (".ifs", ".docx") and p.is_file()
                     )
                     return self._json({"files": files, "dir": str(ROOT)})
+                if parts[1] == "sessions":
+                    lst = [{"id": sid, "kind": x["kind"], "filename": x["filename"],
+                            "saved_at": x.get("_saved_at"), "dirty": bool(x.get("dirty"))}
+                           for sid, x in SESSIONS.items()]
+                    lst.sort(key=lambda z: z["saved_at"] or 0, reverse=True)
+                    return self._json({"sessions": lst})
                 if parts[1] in ("ifs", "brc") and len(parts) == 4 and parts[3] == "download":
                     sess = with_session(parts[2], parts[1])
                     out = sess.get("last_export")
@@ -564,11 +574,32 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:  # noqa: BLE001 - prototype: erreur explicite a l'UI
             self._json({"error": str(e)}, 400)
 
+    def do_DELETE(self):
+        u = urlparse(self.path)
+        parts = [p_ for p_ in u.path.split("/") if p_]
+        try:
+            if parts[:2] == ["api", "sessions"] and len(parts) == 3:
+                sid = parts[2]
+                SESSIONS.pop(sid, None)
+                f = SESSIONS_DIR / f"{sid}.json"
+                if f.exists():
+                    f.unlink()
+                return self._json({"ok": True})
+            self._json({"error": "Route inconnue"}, 404)
+        except Exception as e:  # noqa: BLE001
+            self._json({"error": str(e)}, 400)
+
     def do_POST(self):
         u = urlparse(self.path)
         parts = [p for p in u.path.split("/") if p]
         try:
             payload = self._body()
+            if parts[:2] == ["api", "sessions"] and len(parts) == 3 and parts[2] == "clear":
+                for sid in list(SESSIONS):
+                    SESSIONS.pop(sid, None)
+                for f in SESSIONS_DIR.glob("*.json"):
+                    f.unlink()
+                return self._json({"ok": True})
             if parts[:2] == ["api", "ifs"] and len(parts) == 3 and parts[2] == "new":
                 doc = ifs_scaffold.blank_report(payload.get("companyName", ""), payload.get("companyCoid", ""))
                 ifs_rehash.apply_hashes(doc)

@@ -136,7 +136,11 @@ kbd{background:var(--surface-2);border:1px solid var(--line);border-bottom-width
     Assistant IA (bientôt)
   </button>
   <button class="btn" id="btnTheme" type="button">Thème</button>
-  <button class="btn" id="btnHome" type="button">Nouvel audit</button>
+  <button class="btn" id="btnGuide" type="button" title="Guide d'utilisation IFS et BRCGS">Guide</button>
+  <button class="btn" id="btnHome" type="button" title="Revenir à l'écran d'accueil — le travail en cours est sauvegardé et peut être repris">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/></svg>
+    Accueil
+  </button>
 </header>
 
 <main>
@@ -156,6 +160,13 @@ kbd{background:var(--surface-2);border:1px solid var(--line);border-bottom-width
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
         <strong>Audit combiné</strong><span class="muted">IFS + BRCGS dans le même espace, onglets par standard.</span>
       </button>
+    </div>
+
+    <div class="card" id="sessionsCard" style="margin-bottom:16px">
+      <h2 style="margin-top:0">Travail en cours (sauvegardé sur cette machine)</h2>
+      <p class="muted small">Chaque rapport ouvert est enregistré automatiquement. Reviens ici à tout moment pour le reprendre, ou supprime les brouillons dont tu n'as plus besoin avant d'en commencer un nouveau.</p>
+      <div id="sessList"><p class="muted small">Chargement…</p></div>
+      <p><button class="btn" type="button" id="btnClearSessions">Tout effacer (repartir de zéro)</button></p>
     </div>
 
     <div class="grid2">
@@ -265,6 +276,27 @@ kbd{background:var(--surface-2);border:1px solid var(--line);border-bottom-width
   </div>
 </div>
 
+
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="card" style="max-width:760px;max-height:88vh;overflow:auto">
+    <h2 id="guideTitle">Guide d'utilisation</h2>
+    <h3>1. Démarrer</h3>
+    <p class="small">Choisis <strong>IFS</strong>, <strong>BRCGS</strong> ou <strong>les deux</strong>, puis : importe un rapport existant (glisser-déposer), crée un rapport de zéro depuis un modèle vierge, ou — pour l'IFS — coche « Noter A toutes les exigences » pour un rapport entièrement en A. Tu peux revenir à cet écran à tout moment avec le bouton <strong>Accueil</strong> (haut de page) : ton travail en cours est déjà sauvegardé et réapparaîtra dans « Travail en cours ».</p>
+    <h3>2. Écran de travail (même logique IFS et BRCGS)</h3>
+    <p class="small"><strong>À gauche</strong> : l'arborescence — « Rapport — informations » puis les chapitres dépliables (▸/▾) et leurs items, avec des points de couleur : <span style="color:var(--err)">■</span> à corriger en priorité, <span style="color:var(--warn)">■</span> à compléter, <span style="color:var(--info)">■</span> NA (IFS), <span style="color:var(--ok)">■</span> fait. Le bouton ‹ replie le menu pour laisser la place au texte ; « Plein écran » fait de même. Filtre « À compléter / Déviations » pour ne voir que l'urgent.<br>
+    <strong>Au centre</strong> : le texte officiel de l'exigence ou de la clause (IFS Food v8 FR, ou BRCGS EN/FR avec interprétations) et les aides du guide.<br>
+    <strong>À droite</strong> : ta rédaction — note, commentaires FR/EN, champs obligatoires, actions correctives (IFS) ; paragraphe du rapport avec éléments à compléter surlignés en jaune (BRCGS). La barre en haut affiche en permanence la complétion et le score IFS estimé.</p>
+    <h3>3. IFS — points clés</h3>
+    <p class="small">Notes A/B/C/D/NA par exigence (NA = justification obligatoire, interdite sur 9 exigences ; D sur une exigence KO = échec). En « A » sur une exigence à résumé pré-complété, une phrase type FR/EN est proposée — adapte-la. Le badge <strong>FT-IFS-07</strong> signale les éléments obligatoires du rapport (résumé FR+EN, champs précis exigés par les relecteurs). <strong>« Démarrer la nouvelle année »</strong> transforme le rapport N-1 chargé : NC vidées dans la note « à revérifier », obligatoires/KO à mettre à jour, NA reconduits, le reste en A avec son texte.<br>
+    À l'export, tout est recalculé (% , compteurs) et les 3 hashes du fichier sont régénérés : il s'ouvre dans auditXpress.</p>
+    <h3>4. BRCGS — points clés</h3>
+    <p class="small">À gauche : « Rapport — informations générales » (rubriques du modèle F908, regroupées par tableau : résumé d'audit, entreprise, non-conformités…) puis les 9 chapitres et leurs paragraphes narratifs. Au centre : texte officiel des clauses du bloc (FR/EN) et interprétations. À droite : le paragraphe du rapport — les dates, références et placeholders à compléter sont <strong>surlignés en jaune</strong> dans l'aperçu. L'export réécrit le `.docx` en préservant les balises du modèle : il s'ouvre dans Word.</p>
+    <h3>5. Sauvegarde, cache et nouveau projet</h3>
+    <p class="small">Chaque modification est enregistrée automatiquement sur cette machine (dossier <code>sessions/</code>) et la saisie en cours est auto-enregistrée : recharger la page, fermer l'onglet ou redémarrer le serveur ne fait rien perdre. Pour <strong>reprendre</strong> un brouillon : écran d'accueil → « Travail en cours » → Reprendre. Pour <strong>nettoyer</strong> : Supprimer sur la ligne du brouillon, ou « Tout effacer » pour repartir de zéro (les fichiers exportés dans <code>exports/</code> ne sont pas touchés). Bouton <strong>Accueil</strong> = quitter l'écran de travail sans rien perdre.</p>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn--primary" type="button" id="guideClose">Compris</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -298,7 +330,50 @@ $("#fltq").oninput=e=>{ S.q=e.target.value.trim().toLowerCase(); render(); };
 document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); nextIncomplete(); }
 });
-$("#btnHome").onclick=()=>{ if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(true); }catch(e){} } $("#screen-start").hidden=false; $("#screen-work").hidden=true; };
+let dirtyEditor=false;
+async function loadSessions(){
+  const host=$("#sessList"); if(!host) return;
+  try{
+    const j=await api("/api/sessions");
+    if(!j.sessions.length){ host.innerHTML='<p class="muted small">Aucun travail en cours. Crée ou importe un rapport ci-dessous.</p>'; return; }
+    host.innerHTML="";
+    j.sessions.forEach(x=>{
+      const row=document.createElement("div"); row.className="issue"; row.style.cursor="default";
+      const when=x.saved_at?new Date(x.saved_at*1000).toLocaleString("fr-FR"):"date inconnue";
+      row.innerHTML='<span class="dot ok"></span><span style="flex:1"><strong>'+(x.kind==="ifs"?"IFS":"BRCGS")+'</strong> — '+esc(x.filename)+' <span class="muted">(sauvegardé le '+esc(when)+')</span></span>';
+      const b1=document.createElement("button"); b1.type="button"; b1.className="btn btn--primary"; b1.textContent="Reprendre";
+      b1.onclick=()=>resumeSession(x.kind,x.id);
+      const b2=document.createElement("button"); b2.type="button"; b2.className="btn"; b2.textContent="Supprimer";
+      b2.onclick=async()=>{ if(!confirm("Supprimer définitivement ce brouillon ?\n"+x.filename)) return;
+        await fetch("/api/sessions/"+x.id,{method:"DELETE"});
+        const saved=JSON.parse(localStorage.getItem("ad-session")||"null");
+        if(saved&&(saved.ifs===x.id||saved.brc===x.id)) localStorage.removeItem("ad-session");
+        loadSessions(); toast("Brouillon supprimé."); };
+      row.appendChild(b1); row.appendChild(b2); host.appendChild(row);
+    });
+  }catch(e){ host.innerHTML='<p class="muted small">Sessions illisibles (serveur arrêté ?).</p>'; }
+}
+async function resumeSession(kind,id){
+  try{
+    const d=await api("/api/"+kind+"/"+id);
+    const btn=document.querySelector('[data-mode="'+(kind==="ifs"?"ifs":"brc")+'"]'); if(btn) btn.click();
+    if(kind==="ifs"){ S.ifs=id; S.ifsData=d; if(!S.selUuid||S.selUuid==="__rapport__") S.selUuid=d.scorings[0] ? d.scorings[0].uuid : "__rapport__"; S.tab="ifs"; }
+    else { S.brc=id; S.brcData=d; S.tab="brc"; }
+    persistUI(); openWork(); toast("Travail repris : "+d.filename);
+  }catch(e){ toast("Session introuvable — elle a peut-être été supprimée."); loadSessions(); }
+}
+$("#btnClearSessions").onclick=async()=>{
+  if(!confirm("Effacer TOUS les brouillons sauvegardés sur cette machine ?\nLes fichiers exportés (dossier exports/) ne sont pas touchés.")) return;
+  await api("/api/sessions/clear",{});
+  localStorage.removeItem("ad-session");
+  S.ifs=null; S.brc=null; S.ifsData=null; S.brcData=null; S.selUuid=null; S.brcSelType=null;
+  loadSessions(); toast("Cache nettoyé — tu peux démarrer un nouveau projet.");
+};
+$("#btnGuide").onclick=()=>$("#guideModal").classList.add("open");
+$("#guideClose").onclick=()=>$("#guideModal").classList.remove("open");
+document.addEventListener("DOMContentLoaded",()=>loadSessions());
+loadSessions();
+$("#btnHome").onclick=()=>{ if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(true); }catch(e){} } $("#screen-start").hidden=false; $("#screen-work").hidden=true; loadSessions(); };
 window.addEventListener("beforeunload",()=>{ if(window.__flushAuto&&document.querySelector("#ed-fr")){ try{ window.__flushAuto(true); }catch(e){} } });
 $("#btnCollapse").onclick=()=>document.querySelector(".workspace").classList.add("navhide");
 $("#btnExpand").onclick=()=>document.querySelector(".workspace").classList.remove("navhide");
@@ -683,7 +758,12 @@ function renderBRC(){
     const fl=d.sdt.filter(f=>(!onlyTodo||brcIsEmpty(f.value))&&matchTxt(f.alias+" "+(f.value||"")));
     const groups={}; const gorder=[];
     fl.forEach(f=>{ const g=f.tableau||"Autres tableaux"; if(!groups[g]){ groups[g]=[]; gorder.push(g); } groups[g].push(f); });
-    treeHtml+='<div class="chrows">'+(fl.length?gorder.map(g=>'<p class="small muted" style="margin:8px 0 2px;font-weight:700">'+esc(g)+' <span class="badge">'+groups[g].length+'</span></p>'+groups[g].map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join("")).join(""):'<p class="muted small" style="margin:4px 0">Aucun champ dans ce filtre.</p>')+"</div>";
+    treeHtml+='<div class="chrows">'+(fl.length?gorder.map(g=>{
+      const gopen=!!(S.openBrGroups&&S.openBrGroups[g]);
+      const gtodo=groups[g].filter(f=>brcIsEmpty(f.value)).length;
+      return '<button type="button" class="chhead" data-bgroup="'+esc(g)+'"><span class="tgl">'+(gopen?"▾":"▸")+'</span><span style="flex:1;font-size:.92rem">'+esc(g)+'</span><span class="badge '+(gtodo?"badge--warn":"badge--ok")+'">'+groups[g].length+(gtodo?" · "+gtodo+" vide(s)":"")+'</span></button>'
+        +(gopen?groups[g].map(f=>brcRow("field",f.index,f.alias,brcIsEmpty(f.value)?"todo":"done",S.brcSelType==="field"&&S.brcSelId===f.index)).join(""):"");
+    }).join(""):'<p class="muted small" style="margin:4px 0">Aucune rubrique dans ce filtre.</p>')+"</div>";
   }
   const secTitles={1:"Senior management commitment",2:"The food safety plan – HACCP",3:"Food safety and quality management system",4:"Site standards",5:"Product control",6:"Process control",7:"Personnel",8:"Production risk zones",9:"Requirements for traded products"};
   for(let ch=1;ch<=9;ch++){
@@ -703,6 +783,9 @@ function renderBRC(){
     if(k==="rapport") S.openBr=!(S.openBr!==false); else S.openCh[k]=!S.openCh[k];
     renderBRC();
   });
+  document.querySelectorAll("[data-bgroup]").forEach(b=>b.onclick=()=>{
+    S.openBrGroups=S.openBrGroups||{}; const g=b.dataset.bgroup; S.openBrGroups[g]=!S.openBrGroups[g]; renderBRC();
+  });
   document.querySelectorAll("[data-bsel]").forEach(b=>b.onclick=()=>{
     const parts=b.dataset.bsel.split(":"); S.brcSelType=parts[0]; S.brcSelId=parts[1]===""?"":(parts[0]==="field"?+parts[1]:parts[1]);
     renderBRC();
@@ -711,7 +794,7 @@ function renderBRC(){
   renderEditorBRC(d);
   setIssues(d.issues||[], it=>{
     if(it.kind==="narr"){ S.brcSelType="narr"; S.brcSelId=it.id; }
-    else { S.brcSelType="field"; S.brcSelId=it.index; S.openBr=true; }
+    else { S.brcSelType="field"; S.brcSelId=it.index; S.openBr=true; const ff=d.sdt.find(x=>x.index===it.index); if(ff){ S.openBrGroups=S.openBrGroups||{}; S.openBrGroups[ff.tableau||"Autres tableaux"]=true; } }
     renderBRC();
   });
 }
